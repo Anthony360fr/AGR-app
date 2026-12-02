@@ -1,0 +1,19 @@
+{
+  "name": "Matin — Tableau de bord",
+  "short_name": "Matin",
+  "description": "Infos France, Monde & Tech, résumé du jour, To-Do et journal personnel.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23007AFF'/%3E%3Ccircle cx='96' cy='96' r='44' fill='%23FFFFFF'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

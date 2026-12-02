@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Accueil" />
+  <meta name="theme-color" content="#F5F5F7" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Accueil</title>
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --card: #FFFFFF;
+      --text: #1D1D1F;
+      --muted: #6E6E73;
+      --border: #E5E5EA;
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.10);
+      --danger: #FF3B30;
+      --success: #34C759;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: calc(16px + var(--safe-top)) 16px calc(92px + var(--safe-bottom)) 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .date-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 2px 0 0 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-icon {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .saint-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .saint-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .quote-author {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 4px 0;
+    }
+
+    /* Events & Todo */
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .list-item:first-child {
+      padding-top: 0;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .todo-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .todo-check.done {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .todo-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .todo-text.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* News */
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .news-item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .news-source {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .news-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin: 3px 0 2px 0;
+    }
+
+    .news-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Inputs & Journal */
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    textarea.journal-area {
+      min-height: 260px;
+      resize: vertical;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      color: var(--success);
+      font-weight: 500;
+      min-height: 18px;
+      margin-top: 8px;
+    }
+
+    /* Bottom Tab Bar */
+    nav.tabbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + var(--safe-bottom)) 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 20;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 2px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .tab-btn span.icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="date-label" id="currentDateLabel"></div>
+        <h1 id="greetingTitle">Bonjour</h1>
+      </div>
+      <button class="btn-icon" id="refreshAllBtn" type="button">Actualiser</button>
+    </header>
+
+    <!-- ONGLET 1 : ACCUEIL -->
+    <section id="view-home" class="view active">
+      <div class="card">
+        <div class="saint-line">
+          <span>🕯️</span>
+          <span>Saint du jour : <span class="saint-name" id="saintOfDayLabel"></span></span>
+        </div>
+        <p class="quote-text" id="quoteText"></p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+          <span class="quote-author" id="quoteAuthor" style="margin-top:0;"></span>
+          <button class="link-btn" id="nextQuoteBtn" type="button">Autre citation</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>Ma journée</h2>
+          <button class="link-btn" id="quickAddEventBtn" type="button">+ Événement</button>
+        </div>
+        <div id="quickEventForm" style="display:none; margin-bottom:10px;">
+          <div class="row">
+            <input type="text" id="quickEventTitle" placeholder="Ex : Réunion, RDV, course..." />
+            <button class="btn-primary" id="saveQuickEventBtn" type="button">Ajouter</button>
+          </div>
+        </div>
+        <div id="todayEventsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>À faire aujourd'hui</h2>
+          <button class="link-btn" data-go-tab="todo" type="button">Tout voir</button>
+        </div>
+        <div id="morningTodoPreview"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>À la une</h2>
+          <span class="badge" id="newsCountBadge">Chargement</span>
+        </div>
+        <div class="pills" id="newsFilterPills">
+          <button class="pill active" data-filter="all" type="button">Tout</button>
+          <button class="pill" data-filter="franceinfo" type="button">Franceinfo</button>
+          <button class="pill" data-filter="macg" type="button">MacGeneration</button>
+          <button class="pill" data-filter="frandroid" type="button">Frandroid</button>
+        </div>
+        <div id="newsFeedList"><p class="empty-state">Récupération des derniers titres...</p></div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : TO-DO -->
+    <section id="view-todo" class="view">
+      <div class="card">
+        <h2>Nouvelle tâche</h2>
+        <div class="row">
+          <input type="text" id="todoInput" placeholder="Ajouter une note ou tâche..." />
+          <button class="btn-primary" id="addTodoBtn" type="button">Ajouter</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>Liste du jour</h2>
+          <button class="link-btn" id="clearDoneBtn" type="button">Nettoyer cochées</button>
+        </div>
+        <div id="fullTodoList"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : JOURNAL -->
+    <section id="view-journal" class="view">
+      <div class="card">
+        <div class="section-head">
+          <h2>Journal personnel</h2>
+          <input type="date" id="journalDatePicker" style="width:auto; padding:6px 10px; font-size:13px;" />
+        </div>
+        <textarea id="journalTextarea" class="journal-area" placeholder="Écris librement ce que tu as en tête aujourd'hui..."></textarea>
+        <div class="status-msg" id="journalSaveStatus"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : RÉGLAGES -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <h2>Calendrier Apple (iCloud .ics)</h2>
+        <p class="hint">
+          Dans l'app Calendrier sur Mac ou iCloud.com, active le partage public de ton agenda, copie le lien puis remplace <code>webcal://</code> par <code>https://</code> si besoin.
+        </p>
+        <div class="row" style="margin-top:10px;">
+          <input type="url" id="icsUrlInput" placeholder="https://pXX-caldav.icloud.com/published/2/..." />
+          <button class="btn-primary" id="saveIcsBtn" type="button">Enregistrer</button>
+        </div>
+        <div class="status-msg" id="icsStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2>Sauvegarde des données</h2>
+        <p class="hint">Exporte ta To-Do list et ton journal en fichier JSON local sur ton appareil.</p>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn-secondary" id="exportDataBtn" type="button">Exporter JSON</button>
+          <label class="btn-secondary" style="cursor:pointer; text-align:center;">
+            Importer JSON
+            <input type="file" id="importDataInput" accept="application/json" style="display:none;" />
+          </label>
+        </div>
+        <div class="status-msg" id="backupStatus"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BARRE DE NAVIGATION BASSE -->
+  <nav class="tabbar" aria-label="Navigation principale">
+    <button class="tab-btn active" data-tab="home" type="button">
+      <span class="icon">🏠</span>
+      <span>Accueil</span>
+    </button>
+    <button class="tab-btn" data-tab="todo" type="button">
+      <span class="icon">✅</span>
+      <span>À faire</span>
+    </button>
+    <button class="tab-btn" data-tab="journal" type="button">
+      <span class="icon">📓</span>
+      <span>Journal</span>
+    </button>
+    <button class="tab-btn" data-tab="settings" type="button">
+      <span class="icon">⚙️</span>
+      <span>Réglages</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEYS = {
+      todos: 'matin_todos_v1',
+      journal: 'matin_journal_v1',
+      icsUrl: 'matin_ics_url_v1',
+      manualEvents: 'matin_manual_events_v1'
+    };
+
+    const FEEDS = [
+      { id: 'franceinfo', name: 'Franceinfo', url: 'https://www.francetvinfo.fr/titres.rss' },
+      { id: 'macg', name: 'MacGeneration', url: 'https://www.macg.co/rss' },
+      { id: 'frandroid', name: 'Frandroid', url: 'https://www.frandroid.com/feed' }
+    ];
+
+    const SAINTS_BY_MMDD = {
+      '01-01': 'Jour de l’An', '01-02': 'Basile', '01-03': 'Geneviève', '01-04': 'Odilon', '01-05': 'Édouard',
+      '01-06': 'Mélanie', '01-07': 'Raymond', '01-08': 'Lucien', '01-09': 'Alix', '01-10': 'Guillaume',
+      '01-11': 'Paulin', '01-12': 'Tatiana', '01-13': 'Yvette', '01-14': 'Nina', '01-15': 'Rémi',
+      '01-16': 'Marcel', '01-17': 'Roseline', '01-18': 'Prisca', '01-19': 'Marius', '01-20': 'Sébastien',
+      '01-21': 'Agnès', '01-22': 'Vincent', '01-23': 'Barnard', '01-24': 'François de Sales', '01-25': 'Conversion de Paul',
+      '01-26': 'Paule', '01-27': 'Angèle', '01-28': 'Thomas d’Aquin', '01-29': 'Gildas', '01-30': 'Martine',
+      '01-31': 'Marcelle',
+      '02-01': 'Ella', '02-02': 'Théophane', '02-03': 'Blaise', '02-04': 'Véronique', '02-05': 'Agathe',
+      '02-06': 'Gaston', '02-07': 'Eugénie', '02-08': 'Jacqueline', '02-09': 'Apolline', '02-10': 'Arnaud',
+      '02-11': 'Notre-Dame de Lourdes', '02-12': 'Félix', '02-13': 'Béatrice', '02-14': 'Valentin', '02-15': 'Claude',
+      '02-16': 'Julienne', '02-17': 'Alexis', '02-18': 'Bernadette', '02-19': 'Gabin', '02-20': 'Aimée',
+      '02-21': 'Pierre Damien', '02-22': 'Isabelle', '02-23': 'Lazare', '02-24': 'Modeste', '02-25': 'Roméo',
+      '02-26': 'Nestor', '02-27': 'Honorine', '02-28': 'Romain', '02-29': 'Auguste',
+      '03-01': 'Aubin', '03-02': 'Charles le Bon', '03-03': 'Guénolé', '03-04': 'Casimir', '03-05': 'Olive',
+      '03-06': 'Colette', '03-07': 'Félicité', '03-08': 'Jean de Dieu', '03-09': 'Françoise', '03-10': 'Vivien',
+      '03-11': 'Rosine', '03-12': 'Justine', '03-13': 'Rodrigue', '03-14': 'Mathilde', '03-15': 'Louise',
+      '03-16': 'Bénédicte', '03-17': 'Patrick', '03-18': 'Cyrille', '03-19': 'Joseph', '03-20': 'Herbert',
+      '03-21': 'Clémence', '03-22': 'Léa', '03-23': 'Victorien', '03-24': 'Catherine de Suède', '03-25': 'Humbert',
+      '03-26': 'Larissa', '03-27': 'Habib', '03-28': 'Gontran', '03-29': 'Gwladys', '03-30': 'Amédée',
+      '03-31': 'Benjamin',
+      '04-01': 'Hugues', '04-02': 'Sandrine', '04-03': 'Richard', '04-04': 'Isidore', '04-05': 'Irène',
+      '04-06': 'Marcellin', '04-07': 'Jean-Baptiste de la Salle', '04-08': 'Julie', '04-09': 'Gautier', '04-10': 'Fulbert',
+      '04-11': 'Stanislas', '04-12': 'Jules', '04-13': 'Ida', '04-14': 'Maxime', '04-15': 'Paterne',
+      '04-16': 'Benoît-Joseph', '04-17': 'Anicet', '04-18': 'Parfait', '04-19': 'Emma', '04-20': 'Odette',
+      '04-21': 'Anselme', '04-22': 'Alexandre', '04-23': 'Georges', '04-24': 'Fidèle', '04-25': 'Marc',
+      '04-26': 'Alida', '04-27': 'Zita', '04-28': 'Valérie', '04-29': 'Catherine de Sienne', '04-30': 'Robert',
+      '05-01': 'Jérémie', '05-02': 'Boris', '05-03': 'Philippe', '05-04': 'Sylvain', '05-05': 'Judith',
+      '05-06': 'Prudence', '05-07': 'Gisèle', '05-08': 'Désiré', '05-09': 'Pacôme', '05-10': 'Solange',
+      '05-11': 'Estelle', '05-12': 'Achille', '05-13': 'Rolande', '05-14': 'Matthias', '05-15': 'Denise',
+      '05-16': 'Honoré', '05-17': 'Pascal', '05-18': 'Éric', '05-19': 'Yves', '05-20': 'Bernardin',
+      '05-21': 'Constantin', '05-22': 'Émile', '05-23': 'Didier', '05-24': 'Donatien', '05-25': 'Sophie',
+      '05-26': 'Bérenger', '05-27': 'Augustin', '05-28': 'Germain', '05-29': 'Aymar', '05-30': 'Ferdinand',
+      '05-31': 'Perpétue',
+      '06-01': 'Justin', '06-02': 'Blandine', '06-03': 'Kévin', '06-04': 'Clotilde', '06-05': 'Igor',
+      '06-06': 'Norbert', '06-07': 'Gilbert', '06-08': 'Médard', '06-09': 'Diane', '06-10': 'Landry',
+      '06-11': 'Barnabé', '06-12': 'Guy', '06-13': 'Antoine', '06-14': 'Élisée', '06-15': 'Germaine',
+      '06-16': 'Jean-François Régis', '06-17': 'Hervé', '06-18': 'Léonce', '06-19': 'Romuald', '06-20': 'Silvère',
+      '06-21': 'Rodolphe', '06-22': 'Alban', '06-23': 'Audrey', '06-24': 'Jean-Baptiste', '06-25': 'Prosper',
+      '06-26': 'Anthelme', '06-27': 'Fernand', '06-28': 'Irénée', '06-29': 'Pierre et Paul', '06-30': 'Martial',
+      '07-01': 'Thierry', '07-02': 'Martinien', '07-03': 'Thomas', '07-04': 'Florent', '07-05': 'Antoine',
+      '07-06': 'Mariette', '07-07': 'Raoul', '07-08': 'Thibaud', '07-09': 'Amandine', '07-10': 'Ulrich',
+      '07-11': 'Benoît', '07-12': 'Olivier', '07-13': 'Henri et Joël', '07-14': 'Camille', '07-15': 'Donald',
+      '07-16': 'Carmen', '07-17': 'Charlotte', '07-18': 'Frédéric', '07-19': 'Arsène', '07-20': 'Marina',
+      '07-21': 'Victor', '07-22': 'Marie-Madeleine', '07-23': 'Brigitte', '07-24': 'Christine', '07-25': 'Jacques',
+      '07-26': 'Anne et Joachim', '07-27': 'Nathalie', '07-28': 'Samson', '07-29': 'Marthe', '07-30': 'Juliette',
+      '07-31': 'Ignace',
+      '08-01': 'Alphonse', '08-02': 'Julien', '08-03': 'Lydie', '08-04': 'Jean-Marie Vianney', '08-05': 'Abel',
+      '08-06': 'Octavien', '08-07': 'Gaétan', '08-08': 'Dominique', '08-09': 'Amour', '08-10': 'Laurent',
+      '08-11': 'Claire', '08-12': 'Clarisse', '08-13': 'Hippolyte', '08-14': 'Évrard', '08-15': 'Assomption',
+      '08-16': 'Armel', '08-17': 'Hyacinthe', '08-18': 'Hélène', '08-19': 'Jean Eudes', '08-20': 'Bernard',
+      '08-21': 'Christophe', '08-22': 'Fabrice', '08-23': 'Rose', '08-24': 'Barthélemy', '08-25': 'Louis',
+      '08-26': 'Natacha', '08-27': 'Monique', '08-28': 'Augustin', '08-29': 'Sabine', '08-30': 'Fiacre',
+      '08-31': 'Aristide',
+      '09-01': 'Gilles', '09-02': 'Ingrid', '09-03': 'Grégoire', '09-04': 'Rosalie', '09-05': 'Raïssa',
+      '09-06': 'Bertrand', '09-07': 'Reine', '09-08': 'Adrien', '09-09': 'Alain', '09-10': 'Inès',
+      '09-11': 'Adelphe', '09-12': 'Apollinaire', '09-13': 'Aimé', '09-14': 'Lublin', '09-15': 'Roland',
+      '09-16': 'Édith', '09-17': 'Renaud', '09-18': 'Nadège', '09-19': 'Émilie', '09-20': 'Davy',
+      '09-21': 'Matthieu', '09-22': 'Maurice', '09-23': 'Constant', '09-24': 'Thècle', '09-25': 'Hermann',
+      '09-26': 'Côme et Damien', '09-27': 'Vincent de Paul', '09-28': 'Venceslas', '09-29': 'Michel', '09-30': 'Jérôme',
+      '10-01': 'Thérèse de Lisieux', '10-02': 'Léger', '10-03': 'Gérard', '10-04': 'François d’Assise', '10-05': 'Fleur',
+      '10-06': 'Bruno', '10-07': 'Serge', '10-08': 'Pélagie', '10-09': 'Denis', '10-10': 'Ghislain',
+      '10-11': 'Firmin', '10-12': 'Wilfried', '10-13': 'Géraud', '10-14': 'Juste', '10-15': 'Thérèse d’Avila',
+      '10-16': 'Edwige', '10-17': 'Baudouin', '10-18': 'Luc', '10-19': 'René', '10-20': 'Adeline',
+      '10-21': 'Céline', '10-22': 'Élodie', '10-23': 'Jean de Capistran', '10-24': 'Florentin', '10-25': 'Crépin',
+      '10-26': 'Dimitri', '10-27': 'Émeline', '10-28': 'Simon et Jude', '10-29': 'Narcisse', '10-30': 'Bienvenue',
+      '10-31': 'Quentin',
+      '11-01': 'Toussaint', '11-02': 'Défunts', '11-03': 'Hubert', '11-04': 'Charles', '11-05': 'Sylvie',
+      '11-06': 'Bertille', '11-07': 'Carine', '11-08': 'Geoffroy', '11-09': 'Théodore', '11-10': 'Léon',
+      '11-11': 'Martin', '11-12': 'Christian', '11-13': 'Brice', '11-14': 'Sidoine', '11-15': 'Albert',
+      '11-16': 'Marguerite', '11-17': 'Élisabeth', '11-18': 'Aude', '11-19': 'Tanguy', '11-20': 'Edmond',
+      '11-21': 'Présence de Marie', '11-22': 'Cécile', '11-23': 'Clément', '11-24': 'Flora', '11-25': 'Catherine',
+      '11-26': 'Delphine', '11-27': 'Séverin', '11-28': 'Jacques de la Marche', '11-29': 'Saturnin', '11-30': 'André',
+      '12-01': 'Florence', '12-02': 'Viviane', '12-03': 'François-Xavier', '12-04': 'Barbara', '12-05': 'Gérald',
+      '12-06': 'Nicolas', '12-07': 'Ambroise', '12-08': 'Immaculée Conception', '12-09': 'Pierre Fourier', '12-10': 'Romaric',
+      '12-11': 'Daniel', '12-12': 'Jeanne-Françoise de Chantal', '12-13': 'Lucie', '12-14': 'Odile', '12-15': 'Ninon',
+      '12-16': 'Alice', '12-17': 'Gaël', '12-18': 'Gatien', '12-19': 'Urbain', '12-20': 'Théophile',
+      '12-21': 'Pierre Canisius', '12-22': 'Françoise-Xavière', '12-23': 'Armand', '12-24': 'Adèle', '12-25': 'Noël',
+      '12-26': 'Étienne', '12-27': 'Jean', '12-28': 'Innocents', '12-29': 'David', '12-30': 'Roger',
+      '12-31': 'Sylvestre'
+    };
+
+    const QUOTES = [
+      { text: 'La paix vient de l’intérieur. Ne la cherche pas à l’extérieur.', author: 'Bouddha' },
+      { text: 'Un voyage de mille lieues commence toujours par un premier pas.', author: 'Lao Tseu' },
+      { text: 'Ce qui compte n’est pas ce que nous endurons, mais la manière dont nous le traversons.', author: 'Épictète' },
+      { text: 'Fais de chaque jour un chef-d’œuvre de simplicité.', author: 'Proverbe' },
+      { text: 'La clarté d’esprit naît d’un pas tranquille et d’une attention présente.', author: 'Sagesse de la marche' },
+      { text: 'Tu n’as pas besoin de tout résoudre aujourd’hui ; avance simplement d’un pas juste.', author: 'Réflexion du jour' },
+      { text: 'La discipline silencieuse bâtit ce que l’impatience détruit.', author: 'Sagesse quotidienne' },
+      { text: 'Regarder le chemin avec calme transforme déjà l’effort.', author: 'Sagesse de la montagne' }
+    ];
+
+    let state = {
+      todos: JSON.parse(localStorage.getItem(STORAGE_KEYS.todos) || '[]'),
+      journal: JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '{}'),
+      icsUrl: localStorage.getItem(STORAGE_KEYS.icsUrl) || '',
+      manualEvents: JSON.parse(localStorage.getItem(STORAGE_KEYS.manualEvents) || '[]'),
+      news: [],
+      newsFilter: 'all',
+      icsEvents: [],
+      quoteOffset: 0
+    };
+
+    function todayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function dayOfYearIndex() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const diff = now - start;
+      return Math.floor(diff / 86400000);
+    }
+
+    function initHeader() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('fr-FR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      });
+      document.getElementById('currentDateLabel').textContent = dateStr;
+
+      const hour = now.getHours();
+      const salutation = hour < 12 ? 'Bonjour' : hour < 18 ? 'Bon après-midi' : 'Bonsoir';
+      document.getElementById('greetingTitle').textContent = salutation;
+
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const saint = SAINTS_BY_MMDD[`${mm}-${dd}`] || 'Fête du jour';
+      document.getElementById('saintOfDayLabel').textContent = saint;
+
+      renderQuote();
+    }
+
+    function renderQuote() {
+      const idx = (dayOfYearIndex
