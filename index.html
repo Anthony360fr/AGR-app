@@ -147,7 +147,6 @@
       margin: 4px 0;
     }
 
-    /* Events & Todo */
     .list-item {
       display: flex;
       align-items: center;
@@ -215,7 +214,6 @@
       padding: 4px;
     }
 
-    /* News */
     .pills {
       display: flex;
       gap: 8px;
@@ -274,7 +272,6 @@
       color: var(--muted);
     }
 
-    /* Inputs & Journal */
     .row {
       display: flex;
       gap: 8px;
@@ -345,7 +342,6 @@
       margin-top: 8px;
     }
 
-    /* Bottom Tab Bar */
     nav.tabbar {
       position: fixed;
       left: 0;
@@ -404,7 +400,6 @@
       <button class="btn-icon" id="refreshAllBtn" type="button">Actualiser</button>
     </header>
 
-    <!-- ONGLET 1 : ACCUEIL -->
     <section id="view-home" class="view active">
       <div class="card">
         <div class="saint-line">
@@ -455,7 +450,6 @@
       </div>
     </section>
 
-    <!-- ONGLET 2 : TO-DO -->
     <section id="view-todo" class="view">
       <div class="card">
         <h2>Nouvelle tâche</h2>
@@ -474,7 +468,6 @@
       </div>
     </section>
 
-    <!-- ONGLET 3 : JOURNAL -->
     <section id="view-journal" class="view">
       <div class="card">
         <div class="section-head">
@@ -486,7 +479,6 @@
       </div>
     </section>
 
-    <!-- ONGLET 4 : RÉGLAGES -->
     <section id="view-settings" class="view">
       <div class="card">
         <h2>Calendrier Apple (iCloud .ics)</h2>
@@ -515,7 +507,6 @@
     </section>
   </div>
 
-  <!-- BARRE DE NAVIGATION BASSE -->
   <nav class="tabbar" aria-label="Navigation principale">
     <button class="tab-btn active" data-tab="home" type="button">
       <span class="icon">🏠</span>
@@ -690,4 +681,404 @@
     }
 
     function renderQuote() {
-      const idx = (dayOfYearIndex
+      const idx = (dayOfYearIndex() + state.quoteOffset) % QUOTES.length;
+      const q = QUOTES[idx];
+      document.getElementById('quoteText').textContent = `« ${q.text} »`;
+      document.getElementById('quoteAuthor').textContent = `— ${q.author}`;
+    }
+
+    document.getElementById('nextQuoteBtn').addEventListener('click', () => {
+      state.quoteOffset += 1;
+      renderQuote();
+    });
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.todos, JSON.stringify(state.todos));
+      localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(state.journal));
+      localStorage.setItem(STORAGE_KEYS.icsUrl, state.icsUrl);
+      localStorage.setItem(STORAGE_KEYS.manualEvents, JSON.stringify(state.manualEvents));
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.view').forEach((view) => {
+        view.classList.toggle('active', view.id === `view-${tabName}`);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-go-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.goTab));
+    });
+
+    function renderEvents() {
+      const today = todayISO();
+      const todayManual = state.manualEvents.filter((e) => e.date === today);
+      const combined = [
+        ...state.icsEvents.map((e) => ({ ...e, source: 'iCloud' })),
+        ...todayManual.map((e) => ({ ...e, source: 'Ajouté' }))
+      ];
+
+      const container = document.getElementById('todayEventsList');
+      if (combined.length === 0) {
+        container.innerHTML = `<p class="empty-state">Aucun événement enregistré pour aujourd'hui.</p>`;
+        return;
+      }
+
+      container.innerHTML = combined
+        .map(
+          (ev) => `
+          <div class="list-item">
+            <span class="badge">${ev.time || ev.source}</span>
+            <span style="flex:1;">${escapeHtml(ev.title)}</span>
+          </div>`
+        )
+        .join('');
+    }
+
+    async function fetchIcsEvents() {
+      state.icsEvents = [];
+      if (!state.icsUrl) {
+        renderEvents();
+        return;
+      }
+
+      const cleanUrl = state.icsUrl.replace(/^webcal:\/\//i, 'https://');
+      const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(cleanUrl)}`;
+
+      try {
+        const res = await fetch(proxyUrl);
+        if (!res.ok) throw new Error('Erreur ICS');
+        const icsText = await res.text();
+        state.icsEvents = parseTodayFromIcs(icsText);
+      } catch (err) {
+        console.warn('Lecture ICS impossible :', err);
+      }
+      renderEvents();
+    }
+
+    function parseTodayFromIcs(icsText) {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const todayPrefix = `${y}${m}${d}`;
+
+      const blocks = icsText.split('BEGIN:VEVENT').slice(1);
+      const events = [];
+
+      for (const block of blocks) {
+        const dtMatch = block.match(/DTSTART[^:]*:([^\r\n]+)/);
+        const sumMatch = block.match(/SUMMARY[^:]*:([^\r\n]+)/);
+        if (!dtMatch || !sumMatch) continue;
+
+        const rawStart = dtMatch[1].trim();
+        if (!rawStart.startsWith(todayPrefix)) continue;
+
+        let timeLabel = 'Journée';
+        const timeMatch = rawStart.match(/T(\d{2})(\d{2})/);
+        if (timeMatch) {
+          timeLabel = `${timeMatch[1]}:${timeMatch[2]}`;
+        }
+
+        events.push({
+          time: timeLabel,
+          title: sumMatch[1].replace(/\\,/g, ',').replace(/\\n/g, ' ').trim()
+        });
+      }
+      return events;
+    }
+
+    document.getElementById('quickAddEventBtn').addEventListener('click', () => {
+      const form = document.getElementById('quickEventForm');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+      if (form.style.display === 'block') {
+        document.getElementById('quickEventTitle').focus();
+      }
+    });
+
+    document.getElementById('saveQuickEventBtn').addEventListener('click', () => {
+      const input = document.getElementById('quickEventTitle');
+      const title = input.value.trim();
+      if (!title) return;
+      state.manualEvents.push({
+        id: Date.now(),
+        date: todayISO(),
+        title
+      });
+      input.value = '';
+      document.getElementById('quickEventForm').style.display = 'none';
+      saveState();
+      renderEvents();
+    });
+
+    function renderTodos() {
+      const fullList = document.getElementById('fullTodoList');
+      const previewList = document.getElementById('morningTodoPreview');
+
+      if (state.todos.length === 0) {
+        fullList.innerHTML = `<p class="empty-state">Aucune tâche pour le moment.</p>`;
+        previewList.innerHTML = `<p class="empty-state">Rien de noté pour aujourd'hui.</p>`;
+        return;
+      }
+
+      fullList.innerHTML = state.todos
+        .map(
+          (todo) => `
+          <div class="list-item">
+            <button class="todo-check ${todo.done ? 'done' : ''}" data-toggle-todo="${todo.id}" type="button" aria-label="Cocher">
+              ${todo.done ? '✓' : ''}
+            </button>
+            <span class="todo-text ${todo.done ? 'done' : ''}">${escapeHtml(todo.text)}</span>
+            <button class="del-btn" data-del-todo="${todo.id}" type="button" aria-label="Supprimer">×</button>
+          </div>`
+        )
+        .join('');
+
+      const remaining = state.todos.filter((t) => !t.done).slice(0, 4);
+      previewList.innerHTML = remaining.length
+        ? remaining
+            .map(
+              (todo) => `
+              <div class="list-item">
+                <button class="todo-check" data-toggle-todo="${todo.id}" type="button" aria-label="Cocher"></button>
+                <span class="todo-text">${escapeHtml(todo.text)}</span>
+              </div>`
+            )
+            .join('')
+        : `<p class="empty-state">Toutes tes tâches sont terminées !</p>`;
+
+      document.querySelectorAll('[data-toggle-todo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.toggleTodo);
+          const item = state.todos.find((t) => t.id === id);
+          if (item) {
+            item.done = !item.done;
+            saveState();
+            renderTodos();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-del-todo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.delTodo);
+          state.todos = state.todos.filter((t) => t.id !== id);
+          saveState();
+          renderTodos();
+        });
+      });
+    }
+
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.todos.unshift({
+        id: Date.now(),
+        text,
+        done: false
+      });
+      input.value = '';
+      saveState();
+      renderTodos();
+    }
+
+    document.getElementById('addTodoBtn').addEventListener('click', addTodo);
+    document.getElementById('todoInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addTodo();
+    });
+
+    document.getElementById('clearDoneBtn').addEventListener('click', () => {
+      state.todos = state.todos.filter((t) => !t.done);
+      saveState();
+      renderTodos();
+    });
+
+    const journalPicker = document.getElementById('journalDatePicker');
+    const journalTextarea = document.getElementById('journalTextarea');
+    const journalStatus = document.getElementById('journalSaveStatus');
+
+    journalPicker.value = todayISO();
+
+    function loadJournalForDate(dateKey) {
+      journalTextarea.value = state.journal[dateKey] || '';
+      journalStatus.textContent = '';
+    }
+
+    loadJournalForDate(journalPicker.value);
+
+    journalPicker.addEventListener('change', () => {
+      loadJournalForDate(journalPicker.value);
+    });
+
+    let journalTimer = null;
+    journalTextarea.addEventListener('input', () => {
+      const key = journalPicker.value || todayISO();
+      state.journal[key] = journalTextarea.value;
+      saveState();
+      clearTimeout(journalTimer);
+      journalStatus.textContent = 'Enregistré sur l’appareil';
+      journalTimer = setTimeout(() => {
+        journalStatus.textContent = '';
+      }, 1800);
+    });
+
+    async function fetchAllNews() {
+      const badge = document.getElementById('newsCountBadge');
+      badge.textContent = 'Mise à jour...';
+
+      const results = await Promise.all(
+        FEEDS.map(async (feed) => {
+          try {
+            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
+            const res = await fetch(apiUrl);
+            if (!res.ok) throw new Error('HTTP');
+            const data = await res.json();
+            return (data.items || []).slice(0, 6).map((item) => ({
+              sourceId: feed.id,
+              sourceName: feed.name,
+              title: item.title || 'Sans titre',
+              link: item.link || '#',
+              pubDate: item.pubDate || ''
+            }));
+          } catch {
+            return [];
+          }
+        })
+      );
+
+      state.news = results.flat().sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+      renderNews();
+    }
+
+    function renderNews() {
+      const list = document.getElementById('newsFeedList');
+      const badge = document.getElementById('newsCountBadge');
+
+      const filtered =
+        state.newsFilter === 'all'
+          ? state.news
+          : state.news.filter((n) => n.sourceId === state.newsFilter);
+
+      badge.textContent = `${filtered.length} articles`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="empty-state">Impossible de charger les flux pour le moment. Réessaie dans un instant.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .slice(0, 15)
+        .map((item) => {
+          const dateObj = item.pubDate ? new Date(item.pubDate) : null;
+          const timeStr =
+            dateObj && !isNaN(dateObj)
+              ? dateObj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+              : '';
+          return `
+            <a class="news-item" href="${escapeAttr(item.link)}" target="_blank" rel="noopener noreferrer">
+              <div class="news-source">${escapeHtml(item.sourceName)}</div>
+              <div class="news-title">${escapeHtml(item.title)}</div>
+              ${timeStr ? `<div class="news-date">${timeStr}</div>` : ''}
+            </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('#newsFilterPills .pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#newsFilterPills .pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        state.newsFilter = pill.dataset.filter;
+        renderNews();
+      });
+    });
+
+    const icsInput = document.getElementById('icsUrlInput');
+    icsInput.value = state.icsUrl;
+
+    document.getElementById('saveIcsBtn').addEventListener('click', async () => {
+      state.icsUrl = icsInput.value.trim();
+      saveState();
+      document.getElementById('icsStatus').textContent = 'Lien enregistré.';
+      await fetchIcsEvents();
+    });
+
+    document.getElementById('exportDataBtn').addEventListener('click', () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        todos: state.todos,
+        journal: state.journal,
+        manualEvents: state.manualEvents
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `accueil-sauvegarde-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById('backupStatus').textContent = 'Sauvegarde exportée.';
+    });
+
+    document.getElementById('importDataInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          if (Array.isArray(data.todos)) state.todos = data.todos;
+          if (data.journal && typeof data.journal === 'object') {
+            state.journal = { ...state.journal, ...data.journal };
+          }
+          if (Array.isArray(data.manualEvents)) state.manualEvents = data.manualEvents;
+          saveState();
+          renderTodos();
+          renderEvents();
+          loadJournalForDate(journalPicker.value);
+          document.getElementById('backupStatus').textContent = 'Données importées avec succès.';
+        } catch {
+          document.getElementById('backupStatus').textContent = 'Fichier JSON invalide.';
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('refreshAllBtn').addEventListener('click', () => {
+      fetchAllNews();
+      fetchIcsEvents();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, '&quot;');
+    }
+
+    initHeader();
+    renderTodos();
+    renderEvents();
+    fetchAllNews();
+    fetchIcsEvents();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
