@@ -426,7 +426,6 @@
       color: var(--text);
     }
 
-    /* --- ONGLET OBJECTIF (COMPTEUR + MOTIVATION + DÉCOMPTE 1ER FÉVRIER) --- */
     .goal-split {
       display: flex;
       align-items: center;
@@ -671,7 +670,6 @@
       <button class="btn-icon" id="refreshAllBtn" type="button">Actualiser</button>
     </header>
 
-    <!-- ONGLET ACCUEIL : SAINT, CITATION & ACTUALITÉS -->
     <section id="view-home" class="view active">
       <div class="card">
         <div class="saint-line">
@@ -700,7 +698,6 @@
       </div>
     </section>
 
-    <!-- ONGLET TO-DO (PARTAGÉE AVEC LE PC) -->
     <section id="view-todo" class="view">
       <div class="card">
         <div class="section-head">
@@ -723,7 +720,6 @@
       </div>
     </section>
 
-    <!-- ONGLET NOTES (PARTAGÉES AVEC LE PC) -->
     <section id="view-notes" class="view">
       <div class="card">
         <div class="section-head">
@@ -738,7 +734,6 @@
       </div>
     </section>
 
-    <!-- ONGLET OBJECTIF (COMPTEUR +1/-1 VERS 20 + MOTIVATION + DÉCOMPTE 1ER FÉVRIER) -->
     <section id="view-goal" class="view">
       <div class="card">
         <div class="section-head">
@@ -778,7 +773,6 @@
       </div>
     </section>
 
-    <!-- ONGLET LECTURE -->
     <section id="view-reading" class="view">
       <div class="card">
         <div class="section-head">
@@ -844,7 +838,6 @@
       </div>
     </section>
 
-    <!-- ONGLET JOURNAL (LOCAL UNIQUEMENT, NON PARTAGÉ) -->
     <section id="view-journal" class="view">
       <div class="card">
         <div class="section-head">
@@ -857,7 +850,6 @@
       </div>
     </section>
 
-    <!-- ONGLET RÉGLAGES -->
     <section id="view-settings" class="view">
       <div class="card">
         <h2>Apparence (Clair / Sombre OLED)</h2>
@@ -973,7 +965,6 @@
       'Super avancée : tu as franchi le cap des 20, chaque point en plus est une victoire.'
     ];
 
-    /* --- GESTION DU THÈME AUTO / CLAIR / SOMBRE OLED --- */
     const systemLightQuery = window.matchMedia('(prefers-color-scheme: light)');
 
     function applyTheme(mode) {
@@ -1243,7 +1234,6 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    /* --- ONGLET CAP 20 (COMPTEUR +1/-1 + MOTIVATION + DÉCOMPTE 1ER FÉVRIER) --- */
     const goalCounterValue = document.getElementById('goalCounterValue');
     const goalTargetSub = document.getElementById('goalTargetSub');
     const goalPlusBtn = document.getElementById('goalPlusBtn');
@@ -1258,7 +1248,6 @@
     function getNextFebFirstInfo() {
       const now = new Date();
       const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      // Mois 1 en JS = février (0 = janvier, 1 = février)
       let targetYear = now.getFullYear();
       let targetDate = new Date(targetYear, 1, 1);
 
@@ -1339,7 +1328,6 @@
       goalSaveMsg.textContent = 'Compteur remis à 0';
     });
 
-    /* --- ONGLET LECTURE : COMPTEUR LIVRE + GLOBAL + NOTES LUS / À LIRE --- */
     const currentBookInput = document.getElementById('currentBookInput');
     const currentBookDisplay = document.getElementById('currentBookDisplay');
     const bookTimerDisplay = document.getElementById('bookTimerDisplay');
@@ -1495,7 +1483,6 @@
       }
     }, 1000);
 
-    /* --- SYNCHRO PARTAGÉE (TO-DO + NOTES UNIQUEMENT) --- */
     function hasSyncConfig() {
       return Boolean(state.syncBinUrl && state.syncApiKey);
     }
@@ -1557,7 +1544,6 @@
       return true;
     }
 
-    /* --- TO-DO PARTAGÉE --- */
     function renderTodos() {
       const fullList = document.getElementById('fullTodoList');
 
@@ -1651,7 +1637,6 @@
       }
     });
 
-    /* --- NOTES PARTAGÉES --- */
     const sharedNotesArea = document.getElementById('sharedNotesArea');
     sharedNotesArea.value = state.sharedNotes;
 
@@ -1678,7 +1663,6 @@
       }
     });
 
-    /* --- JOURNAL LOCAL UNIQUEMENT (JAMAIS SYNCHRONISÉ) --- */
     const journalPicker = document.getElementById('journalDatePicker');
     const journalTextarea = document.getElementById('journalTextarea');
     const journalStatus = document.getElementById('journalSaveStatus');
@@ -1708,7 +1692,6 @@
       }, 1800);
     });
 
-    /* --- ACCUEIL : ACTUALITÉS RSS --- */
     async function fetchAllNews() {
       const badge = document.getElementById('newsCountBadge');
       badge.textContent = 'Mise à jour...';
@@ -1780,7 +1763,6 @@
       });
     });
 
-    /* --- RÉGLAGES --- */
     const syncBinUrlInput = document.getElementById('syncBinUrlInput');
     const syncApiKeyInput = document.getElementById('syncApiKeyInput');
 
