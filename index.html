@@ -1,22 +1,26 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Accueil" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" id="metaThemeColor" content="#000000" />
   <link rel="manifest" href="manifest.json" />
   <title>Accueil</title>
   <style>
-    :root {
+    :root,
+    html[data-theme="dark"] {
       --bg: #000000;
       --card: #121214;
       --card-elevated: #1C1C1F;
+      --input-focus-bg: #141417;
+      --tabbar-bg: rgba(12, 12, 14, 0.94);
       --text: #FFFFFF;
       --muted: #A1A1AA;
       --border: #27272A;
+      --check-border: #52525B;
       --accent: #0A84FF;
       --accent-soft: rgba(10, 132, 255, 0.18);
       --success: #30D158;
@@ -24,6 +28,23 @@
       --warn-soft: rgba(255, 159, 10, 0.18);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="light"] {
+      --bg: #F5F5F7;
+      --card: #FFFFFF;
+      --card-elevated: #F2F2F7;
+      --input-focus-bg: #FFFFFF;
+      --tabbar-bg: rgba(255, 255, 255, 0.92);
+      --text: #1D1D1F;
+      --muted: #6E6E73;
+      --border: #E5E5EA;
+      --check-border: #C7C7CC;
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --success: #34C759;
+      --warn: #FF9500;
+      --warn-soft: rgba(255, 149, 0, 0.14);
     }
 
     * {
@@ -38,6 +59,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     .container {
@@ -94,6 +116,7 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
     }
 
     .saint-line {
@@ -189,7 +212,7 @@
       width: 22px;
       height: 22px;
       border-radius: 999px;
-      border: 2px solid #52525B;
+      border: 2px solid var(--check-border);
       background: transparent;
       display: inline-flex;
       align-items: center;
@@ -300,6 +323,7 @@
     input[type="password"],
     input[type="date"],
     input[type="number"],
+    select,
     textarea {
       width: 100%;
       border: 1px solid var(--border);
@@ -312,10 +336,11 @@
     }
 
     input:focus,
+    select:focus,
     textarea:focus {
       outline: 2px solid var(--accent-soft);
       border-color: var(--accent);
-      background: #141417;
+      background: var(--input-focus-bg);
     }
 
     textarea.journal-area {
@@ -408,7 +433,7 @@
 
     .btn-success {
       background: var(--success);
-      color: #000000;
+      color: #FFFFFF;
       border: none;
       border-radius: 12px;
       padding: 11px 16px;
@@ -468,7 +493,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(12, 12, 14, 0.94);
+      background: var(--tabbar-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
@@ -670,6 +695,22 @@
     <!-- ONGLET RÉGLAGES -->
     <section id="view-settings" class="view">
       <div class="card">
+        <h2>Apparence (Clair / Sombre OLED)</h2>
+        <p class="hint">
+          En mode <strong>Auto</strong>, l'application suit automatiquement le thème clair ou sombre de ton iPhone (ou de ton ordinateur).
+        </p>
+        <div style="margin-top:10px;">
+          <label class="field-label" for="themeModeSelect">Mode d'affichage</label>
+          <select id="themeModeSelect">
+            <option value="auto">Auto (selon l'appareil)</option>
+            <option value="dark">Sombre OLED (fond noir)</option>
+            <option value="light">Clair (fond lumineux)</option>
+          </select>
+        </div>
+        <div class="status-msg" id="themeStatus"></div>
+      </div>
+
+      <div class="card">
         <h2>Synchro partagée To-Do &amp; Notes (iPhone ↔ PC)</h2>
         <p class="hint">
           Utilise un espace JSON en ligne (ex. JSONBin.io avec le corps <code>{"todos":[],"notes":""}</code>). Le journal et la lecture restent locaux.
@@ -740,8 +781,27 @@
       journal: 'oled_journal_local_v1',
       syncBinUrl: 'oled_sync_bin_url_v1',
       syncApiKey: 'oled_sync_api_key_v1',
-      reading: 'oled_reading_v1'
+      reading: 'oled_reading_v1',
+      themeMode: 'oled_theme_mode_v1'
     };
+
+    /* --- GESTION DU THÈME AUTO / CLAIR / SOMBRE OLED --- */
+    const systemLightQuery = window.matchMedia('(prefers-color-scheme: light)');
+
+    function applyTheme(mode) {
+      const resolved = mode === 'auto'
+        ? (systemLightQuery.matches ? 'light' : 'dark')
+        : mode;
+
+      document.documentElement.setAttribute('data-theme', resolved);
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', resolved === 'light' ? '#F5F5F7' : '#000000');
+      }
+    }
+
+    const initialThemeMode = localStorage.getItem(STORAGE_KEYS.themeMode) || 'auto';
+    applyTheme(initialThemeMode);
 
     const FEEDS = [
       { id: 'franceinfo', name: 'Franceinfo', url: 'https://www.francetvinfo.fr/titres.rss' },
@@ -878,11 +938,34 @@
       journal: JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '{}'),
       syncBinUrl: localStorage.getItem(STORAGE_KEYS.syncBinUrl) || '',
       syncApiKey: localStorage.getItem(STORAGE_KEYS.syncApiKey) || '',
+      themeMode: initialThemeMode,
       reading: loadReadingState(),
       news: [],
       newsFilter: 'all',
       quoteOffset: 0
     };
+
+    const themeModeSelect = document.getElementById('themeModeSelect');
+    const themeStatus = document.getElementById('themeStatus');
+    themeModeSelect.value = state.themeMode;
+
+    themeModeSelect.addEventListener('change', () => {
+      state.themeMode = themeModeSelect.value;
+      saveLocalState();
+      applyTheme(state.themeMode);
+      const label = state.themeMode === 'auto'
+        ? 'Mode automatique activé (suit l’appareil).'
+        : state.themeMode === 'light'
+          ? 'Mode clair activé.'
+          : 'Mode sombre OLED activé.';
+      themeStatus.textContent = label;
+    });
+
+    systemLightQuery.addEventListener('change', () => {
+      if (state.themeMode === 'auto') {
+        applyTheme('auto');
+      }
+    });
 
     function todayISO() {
       const now = new Date();
@@ -906,6 +989,7 @@
       localStorage.setItem(STORAGE_KEYS.syncBinUrl, state.syncBinUrl);
       localStorage.setItem(STORAGE_KEYS.syncApiKey, state.syncApiKey);
       localStorage.setItem(STORAGE_KEYS.reading, JSON.stringify(state.reading));
+      localStorage.setItem(STORAGE_KEYS.themeMode, state.themeMode);
     }
 
     function initHeaderAndInfos() {
@@ -1427,13 +1511,14 @@
         todos: state.todos,
         sharedNotes: state.sharedNotes,
         journal: state.journal,
-        reading: state.reading
+        reading: state.reading,
+        themeMode: state.themeMode
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `accueil-oled-${todayISO()}.json`;
+      a.download = `accueil-${todayISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       document.getElementById('backupStatus').textContent = 'Sauvegarde exportée.';
@@ -1457,6 +1542,11 @@
           if (data.reading && typeof data.reading === 'object') {
             state.reading = { ...DEFAULT_READING, ...data.reading, isRunning: false, lastTickMs: null };
             syncReadingInputsFromState();
+          }
+          if (typeof data.themeMode === 'string') {
+            state.themeMode = data.themeMode;
+            themeModeSelect.value = state.themeMode;
+            applyTheme(state.themeMode);
           }
           saveLocalState();
           renderTodos();
