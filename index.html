@@ -4,22 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Accueil" />
-  <meta name="theme-color" content="#F5F5F7" />
+  <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="manifest.json" />
   <title>Accueil</title>
   <style>
     :root {
-      --bg: #F5F5F7;
-      --card: #FFFFFF;
-      --text: #1D1D1F;
-      --muted: #6E6E73;
-      --border: #E5E5EA;
-      --accent: #007AFF;
-      --accent-soft: rgba(0, 122, 255, 0.10);
-      --danger: #FF3B30;
-      --success: #34C759;
+      --bg: #000000;
+      --card: #121214;
+      --card-elevated: #1C1C1F;
+      --text: #FFFFFF;
+      --muted: #A1A1AA;
+      --border: #27272A;
+      --accent: #0A84FF;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --work: #FF9F0A;
+      --work-soft: rgba(255, 159, 10, 0.18);
+      --perso: #30D158;
+      --perso-soft: rgba(48, 209, 88, 0.18);
+      --success: #30D158;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -31,7 +35,7 @@
 
     body {
       margin: 0;
-      padding: calc(16px + var(--safe-top)) 16px calc(92px + var(--safe-bottom)) 16px;
+      padding: calc(16px + var(--safe-top)) 16px calc(98px + var(--safe-bottom)) 16px;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -39,7 +43,7 @@
     }
 
     .container {
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
     }
 
@@ -48,13 +52,14 @@
       justify-content: space-between;
       align-items: flex-end;
       margin-bottom: 16px;
+      gap: 12px;
     }
 
     .date-label {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--muted);
     }
 
@@ -63,6 +68,7 @@
       font-size: 28px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      color: var(--text);
     }
 
     h2 {
@@ -70,6 +76,7 @@
       font-size: 17px;
       font-weight: 600;
       letter-spacing: -0.01em;
+      color: var(--text);
     }
 
     .btn-icon {
@@ -77,7 +84,7 @@
       border: 1px solid var(--border);
       color: var(--accent);
       border-radius: 999px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -114,7 +121,6 @@
     }
 
     .quote-author {
-      margin-top: 6px;
       font-size: 13px;
       color: var(--muted);
       font-weight: 500;
@@ -125,6 +131,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
+      gap: 8px;
     }
 
     .section-head h2 {
@@ -175,18 +182,28 @@
       white-space: nowrap;
     }
 
+    .badge-work {
+      background: var(--work-soft);
+      color: var(--work);
+    }
+
+    .badge-perso {
+      background: var(--perso-soft);
+      color: var(--perso);
+    }
+
     .todo-check {
       width: 22px;
       height: 22px;
       border-radius: 999px;
-      border: 2px solid var(--border);
+      border: 2px solid #52525B;
       background: transparent;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      color: #fff;
+      color: #FFFFFF;
       font-size: 12px;
     }
 
@@ -209,9 +226,10 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 16px;
+      font-size: 18px;
       cursor: pointer;
       padding: 4px;
+      line-height: 1;
     }
 
     .pills {
@@ -224,7 +242,7 @@
 
     .pill {
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--card-elevated);
       color: var(--text);
       border-radius: 999px;
       padding: 6px 12px;
@@ -237,7 +255,7 @@
     .pill.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: #FFFFFF;
     }
 
     .news-item {
@@ -257,7 +275,7 @@
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       color: var(--accent);
     }
 
@@ -265,6 +283,7 @@
       font-size: 15px;
       font-weight: 500;
       margin: 3px 0 2px 0;
+      color: var(--text);
     }
 
     .news-date {
@@ -277,8 +296,15 @@
       gap: 8px;
     }
 
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     input[type="text"],
     input[type="url"],
+    input[type="password"],
     input[type="date"],
     textarea {
       width: 100%;
@@ -288,26 +314,32 @@
       font-family: inherit;
       font-size: 15px;
       color: var(--text);
-      background: var(--bg);
+      background: var(--card-elevated);
     }
 
     input:focus,
     textarea:focus {
       outline: 2px solid var(--accent-soft);
       border-color: var(--accent);
-      background: #fff;
+      background: #141417;
     }
 
     textarea.journal-area {
-      min-height: 260px;
+      min-height: 240px;
       resize: vertical;
       line-height: 1.55;
       margin-top: 10px;
     }
 
+    textarea.shared-notes-area {
+      min-height: 220px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
     .btn-primary {
       background: var(--accent);
-      color: #fff;
+      color: #FFFFFF;
       border: none;
       border-radius: 12px;
       padding: 11px 16px;
@@ -318,7 +350,7 @@
     }
 
     .btn-secondary {
-      background: var(--bg);
+      background: var(--card-elevated);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -331,7 +363,15 @@
     .hint {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 6px;
+      margin: 6px 0 0 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
     }
 
     .status-msg {
@@ -347,13 +387,13 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(12, 12, 14, 0.94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(6px + var(--safe-bottom)) 8px;
+      padding: 6px 4px calc(6px + var(--safe-bottom)) 4px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       z-index: 20;
     }
 
@@ -366,13 +406,13 @@
       align-items: center;
       gap: 3px;
       padding: 4px 2px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 500;
       cursor: pointer;
     }
 
     .tab-btn span.icon {
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1;
     }
 
@@ -400,31 +440,34 @@
       <button class="btn-icon" id="refreshAllBtn" type="button">Actualiser</button>
     </header>
 
+    <!-- ONGLET ACCUEIL : 2 CALENDRIERS SÉPARÉS + TO-DO -->
     <section id="view-home" class="view active">
       <div class="card">
-        <div class="saint-line">
-          <span>🕯️</span>
-          <span>Saint du jour : <span class="saint-name" id="saintOfDayLabel"></span></span>
+        <div class="section-head">
+          <h2>Calendrier Travail</h2>
+          <button class="link-btn" data-open-quick="work" type="button">+ Événement</button>
         </div>
-        <p class="quote-text" id="quoteText"></p>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
-          <span class="quote-author" id="quoteAuthor" style="margin-top:0;"></span>
-          <button class="link-btn" id="nextQuoteBtn" type="button">Autre citation</button>
+        <div id="quickEventForm-work" style="display:none; margin-bottom:10px;">
+          <div class="row">
+            <input type="text" id="quickEventTitle-work" placeholder="Événement travail du jour..." />
+            <button class="btn-primary" data-save-quick="work" type="button">Ajouter</button>
+          </div>
         </div>
+        <div id="workEventsList"></div>
       </div>
 
       <div class="card">
         <div class="section-head">
-          <h2>Ma journée</h2>
-          <button class="link-btn" id="quickAddEventBtn" type="button">+ Événement</button>
+          <h2>Calendrier Perso</h2>
+          <button class="link-btn" data-open-quick="perso" type="button">+ Événement</button>
         </div>
-        <div id="quickEventForm" style="display:none; margin-bottom:10px;">
+        <div id="quickEventForm-perso" style="display:none; margin-bottom:10px;">
           <div class="row">
-            <input type="text" id="quickEventTitle" placeholder="Ex : Réunion, RDV, course..." />
-            <button class="btn-primary" id="saveQuickEventBtn" type="button">Ajouter</button>
+            <input type="text" id="quickEventTitle-perso" placeholder="Événement perso du jour..." />
+            <button class="btn-primary" data-save-quick="perso" type="button">Ajouter</button>
           </div>
         </div>
-        <div id="todayEventsList"></div>
+        <div id="persoEventsList"></div>
       </div>
 
       <div class="card">
@@ -433,6 +476,59 @@
           <button class="link-btn" data-go-tab="todo" type="button">Tout voir</button>
         </div>
         <div id="morningTodoPreview"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET TO-DO (PARTAGÉE AVEC LE PC) -->
+    <section id="view-todo" class="view">
+      <div class="card">
+        <div class="section-head">
+          <h2>Nouvelle tâche partagée</h2>
+          <button class="link-btn" id="syncNowTodoBtn" type="button">Synchroniser</button>
+        </div>
+        <div class="row">
+          <input type="text" id="todoInput" placeholder="Ajouter une tâche (iPhone ↔ PC)..." />
+          <button class="btn-primary" id="addTodoBtn" type="button">Ajouter</button>
+        </div>
+        <div class="status-msg" id="syncStatusTodo"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>Liste partagée</h2>
+          <button class="link-btn" id="clearDoneBtn" type="button">Nettoyer cochées</button>
+        </div>
+        <div id="fullTodoList"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET NOTES (PARTAGÉES AVEC LE PC) -->
+    <section id="view-notes" class="view">
+      <div class="card">
+        <div class="section-head">
+          <h2>Notes partagées (iPhone ↔ PC)</h2>
+          <button class="link-btn" id="pushNotesBtn" type="button">Envoyer vers PC</button>
+        </div>
+        <p class="hint">Saisie rapide synchronisée avec ton poste au travail (le journal reste séparé et local).</p>
+        <div style="margin-top:10px;">
+          <textarea id="sharedNotesArea" class="shared-notes-area" placeholder="Écris tes notes rapides partagées ici..."></textarea>
+        </div>
+        <div class="status-msg" id="notesSyncStatus"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET INFOS (SAINT, CITATION, ACTUS - SANS CALENDRIER NI WIDGETS D'ACCUEIL) -->
+    <section id="view-infos" class="view">
+      <div class="card">
+        <div class="saint-line">
+          <span>🕯️</span>
+          <span>Saint du jour : <span class="saint-name" id="saintOfDayLabel"></span></span>
+        </div>
+        <p class="quote-text" id="quoteText"></p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+          <span class="quote-author" id="quoteAuthor"></span>
+          <button class="link-btn" id="nextQuoteBtn" type="button">Autre citation</button>
+        </div>
       </div>
 
       <div class="card">
@@ -450,51 +546,64 @@
       </div>
     </section>
 
-    <section id="view-todo" class="view">
-      <div class="card">
-        <h2>Nouvelle tâche</h2>
-        <div class="row">
-          <input type="text" id="todoInput" placeholder="Ajouter une note ou tâche..." />
-          <button class="btn-primary" id="addTodoBtn" type="button">Ajouter</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-head">
-          <h2>Liste du jour</h2>
-          <button class="link-btn" id="clearDoneBtn" type="button">Nettoyer cochées</button>
-        </div>
-        <div id="fullTodoList"></div>
-      </div>
-    </section>
-
+    <!-- ONGLET JOURNAL (LOCAL UNIQUEMENT, NON PARTAGÉ) -->
     <section id="view-journal" class="view">
       <div class="card">
         <div class="section-head">
-          <h2>Journal personnel</h2>
+          <h2>Journal personnel (local)</h2>
           <input type="date" id="journalDatePicker" style="width:auto; padding:6px 10px; font-size:13px;" />
         </div>
+        <p class="hint">Enregistré uniquement sur cet appareil, jamais synchronisé avec le PC.</p>
         <textarea id="journalTextarea" class="journal-area" placeholder="Écris librement ce que tu as en tête aujourd'hui..."></textarea>
         <div class="status-msg" id="journalSaveStatus"></div>
       </div>
     </section>
 
+    <!-- ONGLET RÉGLAGES -->
     <section id="view-settings" class="view">
       <div class="card">
-        <h2>Calendrier Apple (iCloud .ics)</h2>
-        <p class="hint">
-          Dans l'app Calendrier sur Mac ou iCloud.com, active le partage public de ton agenda, copie le lien puis remplace <code>webcal://</code> par <code>https://</code> si besoin.
-        </p>
-        <div class="row" style="margin-top:10px;">
-          <input type="url" id="icsUrlInput" placeholder="https://pXX-caldav.icloud.com/published/2/..." />
-          <button class="btn-primary" id="saveIcsBtn" type="button">Enregistrer</button>
+        <h2>Calendriers Apple (iCloud .ics)</h2>
+        <div class="stack">
+          <div>
+            <label class="field-label" for="icsWorkInput">Calendrier Travail (.ics)</label>
+            <input type="url" id="icsWorkInput" placeholder="https://pXX-caldav.icloud.com/published/2/..." />
+          </div>
+          <div>
+            <label class="field-label" for="icsPersoInput">Calendrier Perso (.ics)</label>
+            <input type="url" id="icsPersoInput" placeholder="https://pXX-caldav.icloud.com/published/2/..." />
+          </div>
+          <div>
+            <button class="btn-primary" id="saveIcsBtn" type="button">Enregistrer les calendriers</button>
+          </div>
         </div>
         <div class="status-msg" id="icsStatus"></div>
       </div>
 
       <div class="card">
-        <h2>Sauvegarde des données</h2>
-        <p class="hint">Exporte ta To-Do list et ton journal en fichier JSON local sur ton appareil.</p>
+        <h2>Synchro partagée To-Do &amp; Notes (iPhone ↔ PC)</h2>
+        <p class="hint">
+          Utilise un espace JSON en ligne (ex. JSONBin.io avec le corps <code>{"todos":[],"notes":""}</code>). Le journal n'est pas inclus.
+        </p>
+        <div class="stack" style="margin-top:10px;">
+          <div>
+            <label class="field-label" for="syncBinUrlInput">URL de synchronisation JSON</label>
+            <input type="url" id="syncBinUrlInput" placeholder="https://api.jsonbin.io/v3/b/..." />
+          </div>
+          <div>
+            <label class="field-label" for="syncApiKeyInput">Clé d'accès (X-Master-Key ou équivalent)</label>
+            <input type="password" id="syncApiKeyInput" placeholder="Clé secrète du bin" />
+          </div>
+          <div class="row">
+            <button class="btn-primary" id="saveSyncBtn" type="button">Enregistrer synchro</button>
+            <button class="btn-secondary" id="testSyncBtn" type="button">Tester / Synchroniser</button>
+          </div>
+        </div>
+        <div class="status-msg" id="settingsSyncStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2>Sauvegarde locale (JSON)</h2>
+        <p class="hint">Exporte ou importe la To-Do list, les notes et le journal local en fichier JSON.</p>
         <div class="row" style="margin-top:10px;">
           <button class="btn-secondary" id="exportDataBtn" type="button">Exporter JSON</button>
           <label class="btn-secondary" style="cursor:pointer; text-align:center;">
@@ -514,7 +623,15 @@
     </button>
     <button class="tab-btn" data-tab="todo" type="button">
       <span class="icon">✅</span>
-      <span>À faire</span>
+      <span>To-Do</span>
+    </button>
+    <button class="tab-btn" data-tab="notes" type="button">
+      <span class="icon">📝</span>
+      <span>Notes</span>
+    </button>
+    <button class="tab-btn" data-tab="infos" type="button">
+      <span class="icon">📰</span>
+      <span>Infos</span>
     </button>
     <button class="tab-btn" data-tab="journal" type="button">
       <span class="icon">📓</span>
@@ -528,10 +645,14 @@
 
   <script>
     const STORAGE_KEYS = {
-      todos: 'matin_todos_v1',
-      journal: 'matin_journal_v1',
-      icsUrl: 'matin_ics_url_v1',
-      manualEvents: 'matin_manual_events_v1'
+      todos: 'oled_todos_v1',
+      sharedNotes: 'oled_shared_notes_v1',
+      journal: 'oled_journal_local_v1',
+      icsWork: 'oled_ics_work_v1',
+      icsPerso: 'oled_ics_perso_v1',
+      manualEvents: 'oled_manual_events_v1',
+      syncBinUrl: 'oled_sync_bin_url_v1',
+      syncApiKey: 'oled_sync_api_key_v1'
     };
 
     const FEEDS = [
@@ -635,12 +756,17 @@
 
     let state = {
       todos: JSON.parse(localStorage.getItem(STORAGE_KEYS.todos) || '[]'),
+      sharedNotes: localStorage.getItem(STORAGE_KEYS.sharedNotes) || '',
       journal: JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '{}'),
-      icsUrl: localStorage.getItem(STORAGE_KEYS.icsUrl) || '',
+      icsWork: localStorage.getItem(STORAGE_KEYS.icsWork) || '',
+      icsPerso: localStorage.getItem(STORAGE_KEYS.icsPerso) || '',
       manualEvents: JSON.parse(localStorage.getItem(STORAGE_KEYS.manualEvents) || '[]'),
+      syncBinUrl: localStorage.getItem(STORAGE_KEYS.syncBinUrl) || '',
+      syncApiKey: localStorage.getItem(STORAGE_KEYS.syncApiKey) || '',
+      workEvents: [],
+      persoEvents: [],
       news: [],
       newsFilter: 'all',
-      icsEvents: [],
       quoteOffset: 0
     };
 
@@ -659,7 +785,18 @@
       return Math.floor(diff / 86400000);
     }
 
-    function initHeader() {
+    function saveLocalState() {
+      localStorage.setItem(STORAGE_KEYS.todos, JSON.stringify(state.todos));
+      localStorage.setItem(STORAGE_KEYS.sharedNotes, state.sharedNotes);
+      localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(state.journal));
+      localStorage.setItem(STORAGE_KEYS.icsWork, state.icsWork);
+      localStorage.setItem(STORAGE_KEYS.icsPerso, state.icsPerso);
+      localStorage.setItem(STORAGE_KEYS.manualEvents, JSON.stringify(state.manualEvents));
+      localStorage.setItem(STORAGE_KEYS.syncBinUrl, state.syncBinUrl);
+      localStorage.setItem(STORAGE_KEYS.syncApiKey, state.syncApiKey);
+    }
+
+    function initHeaderAndInfos() {
       const now = new Date();
       const dateStr = now.toLocaleDateString('fr-FR', {
         weekday: 'long',
@@ -692,13 +829,6 @@
       renderQuote();
     });
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEYS.todos, JSON.stringify(state.todos));
-      localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(state.journal));
-      localStorage.setItem(STORAGE_KEYS.icsUrl, state.icsUrl);
-      localStorage.setItem(STORAGE_KEYS.manualEvents, JSON.stringify(state.manualEvents));
-    }
-
     function switchTab(tabName) {
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
@@ -716,50 +846,67 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.goTab));
     });
 
-    function renderEvents() {
+    /* --- DEUX CALENDRIERS SÉPARÉS : TRAVAIL & PERSO --- */
+    function renderCalendarBucket(bucket) {
+      const isWork = bucket === 'work';
+      const containerId = isWork ? 'workEventsList' : 'persoEventsList';
+      const icsItems = isWork ? state.workEvents : state.persoEvents;
       const today = todayISO();
-      const todayManual = state.manualEvents.filter((e) => e.date === today);
+      const manualItems = state.manualEvents.filter((e) => e.date === today && e.bucket === bucket);
+
       const combined = [
-        ...state.icsEvents.map((e) => ({ ...e, source: 'iCloud' })),
-        ...todayManual.map((e) => ({ ...e, source: 'Ajouté' }))
+        ...icsItems.map((e) => ({
+          ...e,
+          badgeText: e.time || 'iCloud',
+          badgeClass: isWork ? 'badge-work' : 'badge-perso'
+        })),
+        ...manualItems.map((e) => ({
+          ...e,
+          badgeText: 'Ajouté',
+          badgeClass: isWork ? 'badge-work' : 'badge-perso'
+        }))
       ];
 
-      const container = document.getElementById('todayEventsList');
+      const el = document.getElementById(containerId);
       if (combined.length === 0) {
-        container.innerHTML = `<p class="empty-state">Aucun événement enregistré pour aujourd'hui.</p>`;
+        el.innerHTML = `<p class="empty-state">Aucun événement ${isWork ? 'travail' : 'perso'} aujourd'hui.</p>`;
         return;
       }
 
-      container.innerHTML = combined
+      el.innerHTML = combined
         .map(
           (ev) => `
           <div class="list-item">
-            <span class="badge">${ev.time || ev.source}</span>
+            <span class="badge ${ev.badgeClass}">${escapeHtml(ev.badgeText)}</span>
             <span style="flex:1;">${escapeHtml(ev.title)}</span>
           </div>`
         )
         .join('');
     }
 
-    async function fetchIcsEvents() {
-      state.icsEvents = [];
-      if (!state.icsUrl) {
-        renderEvents();
-        return;
-      }
+    function renderBothCalendars() {
+      renderCalendarBucket('work');
+      renderCalendarBucket('perso');
+    }
 
-      const cleanUrl = state.icsUrl.replace(/^webcal:\/\//i, 'https://');
+    async function fetchSingleIcs(rawUrl) {
+      if (!rawUrl) return [];
+      const cleanUrl = rawUrl.replace(/^webcal:\/\//i, 'https://');
       const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(cleanUrl)}`;
+      const res = await fetch(proxyUrl);
+      if (!res.ok) throw new Error('HTTP ICS');
+      const text = await res.text();
+      return parseTodayFromIcs(text);
+    }
 
-      try {
-        const res = await fetch(proxyUrl);
-        if (!res.ok) throw new Error('Erreur ICS');
-        const icsText = await res.text();
-        state.icsEvents = parseTodayFromIcs(icsText);
-      } catch (err) {
-        console.warn('Lecture ICS impossible :', err);
-      }
-      renderEvents();
+    async function fetchBothCalendars() {
+      const [workRes, persoRes] = await Promise.allSettled([
+        fetchSingleIcs(state.icsWork),
+        fetchSingleIcs(state.icsPerso)
+      ]);
+      state.workEvents = workRes.status === 'fulfilled' ? workRes.value : [];
+      state.persoEvents = persoRes.status === 'fulfilled' ? persoRes.value : [];
+      renderBothCalendars();
     }
 
     function parseTodayFromIcs(icsText) {
@@ -794,29 +941,100 @@
       return events;
     }
 
-    document.getElementById('quickAddEventBtn').addEventListener('click', () => {
-      const form = document.getElementById('quickEventForm');
-      form.style.display = form.style.display === 'none' ? 'block' : 'none';
-      if (form.style.display === 'block') {
-        document.getElementById('quickEventTitle').focus();
-      }
-    });
-
-    document.getElementById('saveQuickEventBtn').addEventListener('click', () => {
-      const input = document.getElementById('quickEventTitle');
-      const title = input.value.trim();
-      if (!title) return;
-      state.manualEvents.push({
-        id: Date.now(),
-        date: todayISO(),
-        title
+    document.querySelectorAll('[data-open-quick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bucket = btn.dataset.openQuick;
+        const form = document.getElementById(`quickEventForm-${bucket}`);
+        const nextDisplay = form.style.display === 'none' ? 'block' : 'none';
+        form.style.display = nextDisplay;
+        if (nextDisplay === 'block') {
+          document.getElementById(`quickEventTitle-${bucket}`).focus();
+        }
       });
-      input.value = '';
-      document.getElementById('quickEventForm').style.display = 'none';
-      saveState();
-      renderEvents();
     });
 
+    document.querySelectorAll('[data-save-quick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bucket = btn.dataset.saveQuick;
+        const input = document.getElementById(`quickEventTitle-${bucket}`);
+        const title = input.value.trim();
+        if (!title) return;
+        state.manualEvents.push({
+          id: Date.now(),
+          date: todayISO(),
+          bucket,
+          title
+        });
+        input.value = '';
+        document.getElementById(`quickEventForm-${bucket}`).style.display = 'none';
+        saveLocalState();
+        renderCalendarBucket(bucket);
+      });
+    });
+
+    /* --- SYNCHRO PARTAGÉE (TO-DO + NOTES UNIQUEMENT) --- */
+    function hasSyncConfig() {
+      return Boolean(state.syncBinUrl && state.syncApiKey);
+    }
+
+    function setAllSyncStatuses(msg) {
+      document.getElementById('syncStatusTodo').textContent = msg;
+      document.getElementById('notesSyncStatus').textContent = msg;
+      document.getElementById('settingsSyncStatus').textContent = msg;
+    }
+
+    async function pullSharedFromCloud() {
+      if (!hasSyncConfig()) return false;
+      const res = await fetch(state.syncBinUrl, {
+        headers: {
+          'X-Master-Key': state.syncApiKey,
+          'X-Access-Key': state.syncApiKey
+        }
+      });
+      if (!res.ok) throw new Error('Lecture synchro impossible');
+      const data = await res.json();
+      const record = data.record || data;
+
+      if (Array.isArray(record.todos)) {
+        state.todos = record.todos;
+      }
+      if (typeof record.notes === 'string') {
+        state.sharedNotes = record.notes;
+        document.getElementById('sharedNotesArea').value = state.sharedNotes;
+      }
+      saveLocalState();
+      renderTodos();
+      return true;
+    }
+
+    async function pushSharedToCloud() {
+      saveLocalState();
+      if (!hasSyncConfig()) {
+        setAllSyncStatuses('Enregistré en local (configure la synchro dans Réglages pour le PC).');
+        return false;
+      }
+
+      const body = JSON.stringify({
+        todos: state.todos,
+        notes: state.sharedNotes,
+        updatedAt: new Date().toISOString()
+      });
+
+      const res = await fetch(state.syncBinUrl, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Master-Key': state.syncApiKey,
+          'X-Access-Key': state.syncApiKey
+        },
+        body
+      });
+      if (!res.ok) throw new Error('Écriture synchro impossible');
+      setAllSyncStatuses('Synchronisé avec le cloud.');
+      return true;
+    }
+
+    /* --- TO-DO PARTAGÉE --- */
     function renderTodos() {
       const fullList = document.getElementById('fullTodoList');
       const previewList = document.getElementById('morningTodoPreview');
@@ -854,28 +1072,36 @@
         : `<p class="empty-state">Toutes tes tâches sont terminées !</p>`;
 
       document.querySelectorAll('[data-toggle-todo]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const id = Number(btn.dataset.toggleTodo);
           const item = state.todos.find((t) => t.id === id);
           if (item) {
             item.done = !item.done;
-            saveState();
             renderTodos();
+            try {
+              await pushSharedToCloud();
+            } catch {
+              setAllSyncStatuses('Enregistré en local (synchro à réessayer).');
+            }
           }
         });
       });
 
       document.querySelectorAll('[data-del-todo]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const id = Number(btn.dataset.delTodo);
           state.todos = state.todos.filter((t) => t.id !== id);
-          saveState();
           renderTodos();
+          try {
+            await pushSharedToCloud();
+          } catch {
+            setAllSyncStatuses('Supprimé en local (synchro à réessayer).');
+          }
         });
       });
     }
 
-    function addTodo() {
+    async function addTodo() {
       const input = document.getElementById('todoInput');
       const text = input.value.trim();
       if (!text) return;
@@ -885,8 +1111,12 @@
         done: false
       });
       input.value = '';
-      saveState();
       renderTodos();
+      try {
+        await pushSharedToCloud();
+      } catch {
+        setAllSyncStatuses('Ajouté en local (synchro à réessayer).');
+      }
     }
 
     document.getElementById('addTodoBtn').addEventListener('click', addTodo);
@@ -894,12 +1124,53 @@
       if (e.key === 'Enter') addTodo();
     });
 
-    document.getElementById('clearDoneBtn').addEventListener('click', () => {
+    document.getElementById('clearDoneBtn').addEventListener('click', async () => {
       state.todos = state.todos.filter((t) => !t.done);
-      saveState();
       renderTodos();
+      try {
+        await pushSharedToCloud();
+      } catch {
+        setAllSyncStatuses('Nettoyé en local (synchro à réessayer).');
+      }
     });
 
+    document.getElementById('syncNowTodoBtn').addEventListener('click', async () => {
+      try {
+        await pullSharedFromCloud();
+        setAllSyncStatuses('To-Do et Notes mises à jour depuis le cloud.');
+      } catch {
+        setAllSyncStatuses('Impossible de lire la synchro.');
+      }
+    });
+
+    /* --- NOTES PARTAGÉES --- */
+    const sharedNotesArea = document.getElementById('sharedNotesArea');
+    sharedNotesArea.value = state.sharedNotes;
+
+    let notesPushTimer = null;
+    sharedNotesArea.addEventListener('input', () => {
+      state.sharedNotes = sharedNotesArea.value;
+      saveLocalState();
+      clearTimeout(notesPushTimer);
+      notesPushTimer = setTimeout(async () => {
+        try {
+          await pushSharedToCloud();
+        } catch {
+          document.getElementById('notesSyncStatus').textContent = 'Enregistré en local (synchro en attente).';
+        }
+      }, 900);
+    });
+
+    document.getElementById('pushNotesBtn').addEventListener('click', async () => {
+      state.sharedNotes = sharedNotesArea.value;
+      try {
+        await pushSharedToCloud();
+      } catch {
+        document.getElementById('notesSyncStatus').textContent = 'Erreur lors de l’envoi vers le cloud.';
+      }
+    });
+
+    /* --- JOURNAL LOCAL UNIQUEMENT (JAMAIS SYNCHRONISÉ) --- */
     const journalPicker = document.getElementById('journalDatePicker');
     const journalTextarea = document.getElementById('journalTextarea');
     const journalStatus = document.getElementById('journalSaveStatus');
@@ -921,14 +1192,15 @@
     journalTextarea.addEventListener('input', () => {
       const key = journalPicker.value || todayISO();
       state.journal[key] = journalTextarea.value;
-      saveState();
+      saveLocalState();
       clearTimeout(journalTimer);
-      journalStatus.textContent = 'Enregistré sur l’appareil';
+      journalStatus.textContent = 'Enregistré en local sur cet appareil';
       journalTimer = setTimeout(() => {
         journalStatus.textContent = '';
       }, 1800);
     });
 
+    /* --- INFOS : ACTUALITÉS RSS --- */
     async function fetchAllNews() {
       const badge = document.getElementById('newsCountBadge');
       badge.textContent = 'Mise à jour...';
@@ -938,7 +1210,7 @@
           try {
             const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
             const res = await fetch(apiUrl);
-            if (!res.ok) throw new Error('HTTP');
+            if (!res.ok) throw new Error('HTTP RSS');
             const data = await res.json();
             return (data.items || []).slice(0, 6).map((item) => ({
               sourceId: feed.id,
@@ -969,7 +1241,7 @@
       badge.textContent = `${filtered.length} articles`;
 
       if (filtered.length === 0) {
-        list.innerHTML = `<p class="empty-state">Impossible de charger les flux pour le moment. Réessaie dans un instant.</p>`;
+        list.innerHTML = `<p class="empty-state">Impossible de charger les flux pour le moment.</p>`;
         return;
       }
 
@@ -1000,20 +1272,49 @@
       });
     });
 
-    const icsInput = document.getElementById('icsUrlInput');
-    icsInput.value = state.icsUrl;
+    /* --- RÉGLAGES --- */
+    const icsWorkInput = document.getElementById('icsWorkInput');
+    const icsPersoInput = document.getElementById('icsPersoInput');
+    const syncBinUrlInput = document.getElementById('syncBinUrlInput');
+    const syncApiKeyInput = document.getElementById('syncApiKeyInput');
+
+    icsWorkInput.value = state.icsWork;
+    icsPersoInput.value = state.icsPerso;
+    syncBinUrlInput.value = state.syncBinUrl;
+    syncApiKeyInput.value = state.syncApiKey;
 
     document.getElementById('saveIcsBtn').addEventListener('click', async () => {
-      state.icsUrl = icsInput.value.trim();
-      saveState();
-      document.getElementById('icsStatus').textContent = 'Lien enregistré.';
-      await fetchIcsEvents();
+      state.icsWork = icsWorkInput.value.trim();
+      state.icsPerso = icsPersoInput.value.trim();
+      saveLocalState();
+      document.getElementById('icsStatus').textContent = 'Calendriers Travail et Perso enregistrés.';
+      await fetchBothCalendars();
+    });
+
+    document.getElementById('saveSyncBtn').addEventListener('click', () => {
+      state.syncBinUrl = syncBinUrlInput.value.trim();
+      state.syncApiKey = syncApiKeyInput.value.trim();
+      saveLocalState();
+      setAllSyncStatuses('Paramètres de synchronisation enregistrés.');
+    });
+
+    document.getElementById('testSyncBtn').addEventListener('click', async () => {
+      state.syncBinUrl = syncBinUrlInput.value.trim();
+      state.syncApiKey = syncApiKeyInput.value.trim();
+      saveLocalState();
+      try {
+        await pullSharedFromCloud();
+        setAllSyncStatuses('Connexion OK : To-Do et Notes synchronisées.');
+      } catch {
+        setAllSyncStatuses('Échec de synchro : vérifie l’URL, la clé ou le réseau.');
+      }
     });
 
     document.getElementById('exportDataBtn').addEventListener('click', () => {
       const payload = {
         exportedAt: new Date().toISOString(),
         todos: state.todos,
+        sharedNotes: state.sharedNotes,
         journal: state.journal,
         manualEvents: state.manualEvents
       };
@@ -1021,7 +1322,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `accueil-sauvegarde-${todayISO()}.json`;
+      a.download = `accueil-oled-${todayISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       document.getElementById('backupStatus').textContent = 'Sauvegarde exportée.';
@@ -1035,15 +1336,19 @@
         try {
           const data = JSON.parse(String(reader.result));
           if (Array.isArray(data.todos)) state.todos = data.todos;
+          if (typeof data.sharedNotes === 'string') {
+            state.sharedNotes = data.sharedNotes;
+            sharedNotesArea.value = state.sharedNotes;
+          }
           if (data.journal && typeof data.journal === 'object') {
             state.journal = { ...state.journal, ...data.journal };
           }
           if (Array.isArray(data.manualEvents)) state.manualEvents = data.manualEvents;
-          saveState();
+          saveLocalState();
           renderTodos();
-          renderEvents();
+          renderBothCalendars();
           loadJournalForDate(journalPicker.value);
-          document.getElementById('backupStatus').textContent = 'Données importées avec succès.';
+          document.getElementById('backupStatus').textContent = 'Données importées.';
         } catch {
           document.getElementById('backupStatus').textContent = 'Fichier JSON invalide.';
         }
@@ -1051,9 +1356,12 @@
       reader.readAsText(file);
     });
 
-    document.getElementById('refreshAllBtn').addEventListener('click', () => {
-      fetchAllNews();
-      fetchIcsEvents();
+    document.getElementById('refreshAllBtn').addEventListener('click', async () => {
+      await Promise.allSettled([
+        fetchBothCalendars(),
+        fetchAllNews(),
+        pullSharedFromCloud()
+      ]);
     });
 
     function escapeHtml(str) {
@@ -1068,11 +1376,12 @@
       return String(str).replace(/"/g, '&quot;');
     }
 
-    initHeader();
+    initHeaderAndInfos();
     renderTodos();
-    renderEvents();
+    renderBothCalendars();
+    fetchBothCalendars();
     fetchAllNews();
-    fetchIcsEvents();
+    pullSharedFromCloud().catch(() => {});
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
