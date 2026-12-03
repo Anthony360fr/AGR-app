@@ -20,6 +20,8 @@
       --accent: #0A84FF;
       --accent-soft: rgba(10, 132, 255, 0.18);
       --success: #30D158;
+      --warn: #FF9F0A;
+      --warn-soft: rgba(255, 159, 10, 0.18);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -178,6 +180,11 @@
       white-space: nowrap;
     }
 
+    .badge-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
     .todo-check {
       width: 22px;
       height: 22px;
@@ -292,6 +299,7 @@
     input[type="url"],
     input[type="password"],
     input[type="date"],
+    input[type="number"],
     textarea {
       width: 100%;
       border: 1px solid var(--border);
@@ -323,6 +331,69 @@
       line-height: 1.55;
     }
 
+    textarea.reading-notes-area {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .timer-box {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 10px 0 12px 0;
+    }
+
+    .timer-book-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .timer-book-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .timer-display {
+      font-size: 32px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .stat-tile {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
     .btn-primary {
       background: var(--accent);
       color: #FFFFFF;
@@ -331,6 +402,30 @@
       padding: 11px 16px;
       font-size: 15px;
       font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #000000;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #000000;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -379,7 +474,7 @@
       border-top: 1px solid var(--border);
       padding: 6px 4px calc(6px + var(--safe-bottom)) 4px;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       z-index: 20;
     }
 
@@ -392,13 +487,13 @@
       align-items: center;
       gap: 3px;
       padding: 4px 2px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 500;
       cursor: pointer;
     }
 
     .tab-btn span.icon {
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1;
     }
 
@@ -485,11 +580,77 @@
           <h2>Notes partagées (iPhone ↔ PC)</h2>
           <button class="link-btn" id="pushNotesBtn" type="button">Envoyer vers PC</button>
         </div>
-        <p class="hint">Saisie rapide synchronisée avec ton poste au travail (le journal reste séparé et local).</p>
+        <p class="hint">Saisie rapide synchronisée avec ton poste au travail (le journal et la lecture restent locaux).</p>
         <div style="margin-top:10px;">
           <textarea id="sharedNotesArea" class="shared-notes-area" placeholder="Écris tes notes rapides partagées ici..."></textarea>
         </div>
         <div class="status-msg" id="notesSyncStatus"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET LECTURE (COMPTEUR LIVRE + GLOBAL + LIVRES LUS & À LIRE) -->
+    <section id="view-reading" class="view">
+      <div class="card">
+        <div class="section-head">
+          <h2>Compteur de lecture</h2>
+          <span class="badge badge-warn" id="readingPaceBadge">Rythme : --</span>
+        </div>
+
+        <label class="field-label" for="currentBookInput">Titre du livre en cours</label>
+        <div class="row">
+          <input type="text" id="currentBookInput" placeholder="Ex : Le Seigneur des Anneaux..." />
+          <button class="btn-secondary" id="saveBookTitleBtn" type="button">Nommer</button>
+        </div>
+
+        <div class="timer-box">
+          <div class="timer-book-label">Livre actuel</div>
+          <div class="timer-book-title" id="currentBookDisplay">Aucun livre nommé</div>
+          <div class="timer-display" id="bookTimerDisplay">00:00:00</div>
+          <div class="row" style="margin-top:12px;">
+            <button class="btn-success" id="toggleBookTimerBtn" type="button">Démarrer</button>
+            <button class="btn-secondary" id="resetBookTimerBtn" type="button">Réinitialiser livre</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="stat-label">Temps global de lecture</div>
+            <div class="stat-value" id="globalTimerDisplay">00:00:00</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Moyenne par session / repère</div>
+            <div class="stat-value" id="paceDetailDisplay">0 min</div>
+          </div>
+        </div>
+        <p class="hint" id="paceHintText">
+          Repère indicatif basé sur ton temps total et tes sessions : plus le temps cumulé et les sessions s'enchaînent régulièrement, plus ton rythme s'affine.
+        </p>
+
+        <div style="margin-top:12px;">
+          <label class="field-label" for="addMinutesInput">Ajouter des minutes manuellement (optionnel)</label>
+          <div class="row">
+            <input type="number" id="addMinutesInput" min="1" max="1440" placeholder="Minutes (ex : 25)" />
+            <button class="btn-warn" id="addMinutesBtn" type="button">+ Minutes</button>
+          </div>
+        </div>
+
+        <div class="status-msg" id="readingStatusMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Livres lus</h2>
+        <p class="hint">Note libre et modifiable pour inscrire les titres que tu as terminés.</p>
+        <div style="margin-top:10px;">
+          <textarea id="booksReadArea" class="reading-notes-area" placeholder="Ex :&#10;- Harry Potter à l'école des sorciers&#10;- ..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Livres à lire</h2>
+        <p class="hint">Note libre et modifiable pour garder ta liste de prochaines lectures.</p>
+        <div style="margin-top:10px;">
+          <textarea id="booksToReadArea" class="reading-notes-area" placeholder="Ex :&#10;- ..."></textarea>
+        </div>
       </div>
     </section>
 
@@ -511,7 +672,7 @@
       <div class="card">
         <h2>Synchro partagée To-Do &amp; Notes (iPhone ↔ PC)</h2>
         <p class="hint">
-          Utilise un espace JSON en ligne (ex. JSONBin.io avec le corps <code>{"todos":[],"notes":""}</code>). Le journal n'est pas inclus.
+          Utilise un espace JSON en ligne (ex. JSONBin.io avec le corps <code>{"todos":[],"notes":""}</code>). Le journal et la lecture restent locaux.
         </p>
         <div class="stack" style="margin-top:10px;">
           <div>
@@ -532,7 +693,7 @@
 
       <div class="card">
         <h2>Sauvegarde locale (JSON)</h2>
-        <p class="hint">Exporte ou importe la To-Do list, les notes et le journal local en fichier JSON.</p>
+        <p class="hint">Exporte ou importe la To-Do list, les notes, la lecture et le journal local en fichier JSON.</p>
         <div class="row" style="margin-top:10px;">
           <button class="btn-secondary" id="exportDataBtn" type="button">Exporter JSON</button>
           <label class="btn-secondary" style="cursor:pointer; text-align:center;">
@@ -558,6 +719,10 @@
       <span class="icon">📝</span>
       <span>Notes</span>
     </button>
+    <button class="tab-btn" data-tab="reading" type="button">
+      <span class="icon">📚</span>
+      <span>Lecture</span>
+    </button>
     <button class="tab-btn" data-tab="journal" type="button">
       <span class="icon">📓</span>
       <span>Journal</span>
@@ -574,7 +739,8 @@
       sharedNotes: 'oled_shared_notes_v1',
       journal: 'oled_journal_local_v1',
       syncBinUrl: 'oled_sync_bin_url_v1',
-      syncApiKey: 'oled_sync_api_key_v1'
+      syncApiKey: 'oled_sync_api_key_v1',
+      reading: 'oled_reading_v1'
     };
 
     const FEEDS = [
@@ -676,12 +842,43 @@
       { text: 'Regarder le chemin avec calme transforme déjà l’effort.', author: 'Sagesse de la montagne' }
     ];
 
+    const DEFAULT_READING = {
+      currentBookTitle: '',
+      bookSeconds: 0,
+      globalSeconds: 0,
+      sessionsCount: 0,
+      isRunning: false,
+      lastTickMs: null,
+      booksRead: '',
+      booksToRead: ''
+    };
+
+    function loadReadingState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.reading) || '{}');
+        const merged = { ...DEFAULT_READING, ...parsed };
+        if (merged.isRunning && typeof merged.lastTickMs === 'number') {
+          const elapsedSec = Math.max(0, Math.floor((Date.now() - merged.lastTickMs) / 1000));
+          merged.bookSeconds += elapsedSec;
+          merged.globalSeconds += elapsedSec;
+          merged.lastTickMs = Date.now();
+        } else {
+          merged.isRunning = false;
+          merged.lastTickMs = null;
+        }
+        return merged;
+      } catch {
+        return { ...DEFAULT_READING };
+      }
+    }
+
     let state = {
       todos: JSON.parse(localStorage.getItem(STORAGE_KEYS.todos) || '[]'),
       sharedNotes: localStorage.getItem(STORAGE_KEYS.sharedNotes) || '',
       journal: JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '{}'),
       syncBinUrl: localStorage.getItem(STORAGE_KEYS.syncBinUrl) || '',
       syncApiKey: localStorage.getItem(STORAGE_KEYS.syncApiKey) || '',
+      reading: loadReadingState(),
       news: [],
       newsFilter: 'all',
       quoteOffset: 0
@@ -708,6 +905,7 @@
       localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(state.journal));
       localStorage.setItem(STORAGE_KEYS.syncBinUrl, state.syncBinUrl);
       localStorage.setItem(STORAGE_KEYS.syncApiKey, state.syncApiKey);
+      localStorage.setItem(STORAGE_KEYS.reading, JSON.stringify(state.reading));
     }
 
     function initHeaderAndInfos() {
@@ -755,6 +953,162 @@
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
+
+    /* --- ONGLET LECTURE : COMPTEUR LIVRE + GLOBAL + NOTES LUS / À LIRE --- */
+    const currentBookInput = document.getElementById('currentBookInput');
+    const currentBookDisplay = document.getElementById('currentBookDisplay');
+    const bookTimerDisplay = document.getElementById('bookTimerDisplay');
+    const globalTimerDisplay = document.getElementById('globalTimerDisplay');
+    const paceDetailDisplay = document.getElementById('paceDetailDisplay');
+    const readingPaceBadge = document.getElementById('readingPaceBadge');
+    const toggleBookTimerBtn = document.getElementById('toggleBookTimerBtn');
+    const booksReadArea = document.getElementById('booksReadArea');
+    const booksToReadArea = document.getElementById('booksToReadArea');
+    const readingStatusMsg = document.getElementById('readingStatusMsg');
+
+    function formatHMS(totalSec) {
+      const safe = Math.max(0, Math.floor(totalSec));
+      const h = String(Math.floor(safe / 3600)).padStart(2, '0');
+      const m = String(Math.floor((safe % 3600) / 60)).padStart(2, '0');
+      const s = String(safe % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function computePaceSummary() {
+      const totalMin = Math.floor(state.reading.globalSeconds / 60);
+      const sessions = Math.max(1, state.reading.sessionsCount || (totalMin > 0 ? 1 : 0));
+      const avgMin = totalMin > 0 ? Math.round(totalMin / sessions) : 0;
+
+      let label = 'Rythme : À découvrir';
+      if (totalMin >= 180 || avgMin >= 35) {
+        label = 'Rythme : Lecture soutenue';
+      } else if (totalMin >= 45 || avgMin >= 15) {
+        label = 'Rythme : Régulier';
+      } else if (totalMin > 0) {
+        label = 'Rythme : Doux / Posé';
+      }
+
+      return {
+        label,
+        detail: totalMin > 0 ? `~${avgMin} min / session` : '0 min'
+      };
+    }
+
+    function renderReadingUI() {
+      const title = (state.reading.currentBookTitle || '').trim();
+      currentBookDisplay.textContent = title || 'Aucun livre nommé';
+      bookTimerDisplay.textContent = formatHMS(state.reading.bookSeconds);
+      globalTimerDisplay.textContent = formatHMS(state.reading.globalSeconds);
+
+      const pace = computePaceSummary();
+      readingPaceBadge.textContent = pace.label;
+      paceDetailDisplay.textContent = pace.detail;
+
+      if (state.reading.isRunning) {
+        toggleBookTimerBtn.textContent = 'Pause';
+        toggleBookTimerBtn.className = 'btn-warn';
+      } else {
+        toggleBookTimerBtn.textContent = 'Démarrer';
+        toggleBookTimerBtn.className = 'btn-success';
+      }
+    }
+
+    function syncReadingInputsFromState() {
+      currentBookInput.value = state.reading.currentBookTitle || '';
+      booksReadArea.value = state.reading.booksRead || '';
+      booksToReadArea.value = state.reading.booksToRead || '';
+      renderReadingUI();
+    }
+
+    document.getElementById('saveBookTitleBtn').addEventListener('click', () => {
+      state.reading.currentBookTitle = currentBookInput.value.trim();
+      saveLocalState();
+      renderReadingUI();
+      readingStatusMsg.textContent = 'Titre du livre enregistré.';
+    });
+
+    currentBookInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        state.reading.currentBookTitle = currentBookInput.value.trim();
+        saveLocalState();
+        renderReadingUI();
+        readingStatusMsg.textContent = 'Titre du livre enregistré.';
+      }
+    });
+
+    toggleBookTimerBtn.addEventListener('click', () => {
+      if (!state.reading.currentBookTitle && currentBookInput.value.trim()) {
+        state.reading.currentBookTitle = currentBookInput.value.trim();
+      }
+
+      if (!state.reading.isRunning) {
+        state.reading.isRunning = true;
+        state.reading.lastTickMs = Date.now();
+        state.reading.sessionsCount = (state.reading.sessionsCount || 0) + 1;
+        readingStatusMsg.textContent = 'Compteur de lecture lancé.';
+      } else {
+        if (typeof state.reading.lastTickMs === 'number') {
+          const delta = Math.max(0, Math.floor((Date.now() - state.reading.lastTickMs) / 1000));
+          state.reading.bookSeconds += delta;
+          state.reading.globalSeconds += delta;
+        }
+        state.reading.isRunning = false;
+        state.reading.lastTickMs = null;
+        readingStatusMsg.textContent = 'Compteur mis en pause.';
+      }
+      saveLocalState();
+      renderReadingUI();
+    });
+
+    document.getElementById('resetBookTimerBtn').addEventListener('click', () => {
+      state.reading.bookSeconds = 0;
+      state.reading.isRunning = false;
+      state.reading.lastTickMs = null;
+      saveLocalState();
+      renderReadingUI();
+      readingStatusMsg.textContent = 'Compteur du livre actuel réinitialisé (le global reste conservé).';
+    });
+
+    document.getElementById('addMinutesBtn').addEventListener('click', () => {
+      const input = document.getElementById('addMinutesInput');
+      const mins = parseInt(input.value, 10);
+      if (!mins || mins <= 0) return;
+      const secs = mins * 60;
+      state.reading.bookSeconds += secs;
+      state.reading.globalSeconds += secs;
+      state.reading.sessionsCount = (state.reading.sessionsCount || 0) + 1;
+      if (state.reading.isRunning) {
+        state.reading.lastTickMs = Date.now();
+      }
+      input.value = '';
+      saveLocalState();
+      renderReadingUI();
+      readingStatusMsg.textContent = `+${mins} min ajoutées au livre actuel et au global.`;
+    });
+
+    booksReadArea.addEventListener('input', () => {
+      state.reading.booksRead = booksReadArea.value;
+      saveLocalState();
+    });
+
+    booksToReadArea.addEventListener('input', () => {
+      state.reading.booksToRead = booksToReadArea.value;
+      saveLocalState();
+    });
+
+    setInterval(() => {
+      if (!state.reading.isRunning) return;
+      const now = Date.now();
+      const prev = typeof state.reading.lastTickMs === 'number' ? state.reading.lastTickMs : now;
+      const delta = Math.max(0, Math.floor((now - prev) / 1000));
+      if (delta > 0) {
+        state.reading.bookSeconds += delta;
+        state.reading.globalSeconds += delta;
+        state.reading.lastTickMs = now;
+        saveLocalState();
+        renderReadingUI();
+      }
+    }, 1000);
 
     /* --- SYNCHRO PARTAGÉE (TO-DO + NOTES UNIQUEMENT) --- */
     function hasSyncConfig() {
@@ -1072,7 +1426,8 @@
         exportedAt: new Date().toISOString(),
         todos: state.todos,
         sharedNotes: state.sharedNotes,
-        journal: state.journal
+        journal: state.journal,
+        reading: state.reading
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1098,6 +1453,10 @@
           }
           if (data.journal && typeof data.journal === 'object') {
             state.journal = { ...state.journal, ...data.journal };
+          }
+          if (data.reading && typeof data.reading === 'object') {
+            state.reading = { ...DEFAULT_READING, ...data.reading, isRunning: false, lastTickMs: null };
+            syncReadingInputsFromState();
           }
           saveLocalState();
           renderTodos();
@@ -1131,6 +1490,7 @@
 
     initHeaderAndInfos();
     renderTodos();
+    syncReadingInputsFromState();
     fetchAllNews();
     pullSharedFromCloud().catch(() => {});
 
