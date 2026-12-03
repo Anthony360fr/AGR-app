@@ -1,27 +1,52 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Accueil" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" id="metaThemeColor" content="#000000" />
   <link rel="manifest" href="manifest.json" />
   <title>Accueil</title>
   <style>
-    :root {
+    :root,
+    html[data-theme="dark"] {
       --bg: #000000;
       --card: #121214;
       --card-elevated: #1C1C1F;
+      --input-focus-bg: #141417;
+      --tabbar-bg: rgba(12, 12, 14, 0.94);
       --text: #FFFFFF;
       --muted: #A1A1AA;
       --border: #27272A;
+      --check-border: #52525B;
       --accent: #0A84FF;
       --accent-soft: rgba(10, 132, 255, 0.18);
       --success: #30D158;
+      --success-soft: rgba(48, 209, 88, 0.16);
+      --warn: #FF9F0A;
+      --warn-soft: rgba(255, 159, 10, 0.18);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="light"] {
+      --bg: #F5F5F7;
+      --card: #FFFFFF;
+      --card-elevated: #F2F2F7;
+      --input-focus-bg: #FFFFFF;
+      --tabbar-bg: rgba(255, 255, 255, 0.92);
+      --text: #1D1D1F;
+      --muted: #6E6E73;
+      --border: #E5E5EA;
+      --check-border: #C7C7CC;
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --success: #248A3D;
+      --success-soft: rgba(52, 199, 89, 0.15);
+      --warn: #FF9500;
+      --warn-soft: rgba(255, 149, 0, 0.14);
     }
 
     * {
@@ -36,6 +61,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     .container {
@@ -92,6 +118,7 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
     }
 
     .saint-line {
@@ -178,11 +205,21 @@
       white-space: nowrap;
     }
 
+    .badge-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .badge-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
     .todo-check {
       width: 22px;
       height: 22px;
       border-radius: 999px;
-      border: 2px solid #52525B;
+      border: 2px solid var(--check-border);
       background: transparent;
       display: inline-flex;
       align-items: center;
@@ -292,6 +329,8 @@
     input[type="url"],
     input[type="password"],
     input[type="date"],
+    input[type="number"],
+    select,
     textarea {
       width: 100%;
       border: 1px solid var(--border);
@@ -304,10 +343,11 @@
     }
 
     input:focus,
+    select:focus,
     textarea:focus {
       outline: 2px solid var(--accent-soft);
       border-color: var(--accent);
-      background: #141417;
+      background: var(--input-focus-bg);
     }
 
     textarea.journal-area {
@@ -323,6 +363,187 @@
       line-height: 1.55;
     }
 
+    textarea.reading-notes-area {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .timer-box {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 10px 0 12px 0;
+    }
+
+    .timer-book-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .timer-book-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .timer-display {
+      font-size: 32px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .stat-tile {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    /* --- ONGLET OBJECTIF (COMPTEUR + MOTIVATION + DÉCOMPTE 1ER FÉVRIER) --- */
+    .goal-split {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .goal-counter-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 148px;
+    }
+
+    .goal-number {
+      font-size: 44px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--text);
+    }
+
+    .goal-number.reached {
+      color: var(--success);
+    }
+
+    .goal-target-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .goal-stepper {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .step-btn {
+      width: 48px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn.plus {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .step-btn.plus.reached {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .goal-motive-col {
+      flex: 1;
+      border-left: 1px solid var(--border);
+      padding-left: 14px;
+    }
+
+    .goal-motive-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .goal-motive-title.reached {
+      color: var(--success);
+    }
+
+    .goal-motive-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .countdown-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .countdown-days {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--warn);
+      white-space: nowrap;
+    }
+
     .btn-primary {
       background: var(--accent);
       color: #FFFFFF;
@@ -331,6 +552,30 @@
       padding: 11px 16px;
       font-size: 15px;
       font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #000000;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -373,13 +618,13 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(12, 12, 14, 0.94);
+      background: var(--tabbar-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
-      padding: 6px 4px calc(6px + var(--safe-bottom)) 4px;
+      padding: 6px 2px calc(6px + var(--safe-bottom)) 2px;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       z-index: 20;
     }
 
@@ -391,14 +636,14 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 4px 2px;
-      font-size: 11px;
+      padding: 4px 1px;
+      font-size: 9px;
       font-weight: 500;
       cursor: pointer;
     }
 
     .tab-btn span.icon {
-      font-size: 18px;
+      font-size: 16px;
       line-height: 1;
     }
 
@@ -485,11 +730,117 @@
           <h2>Notes partagées (iPhone ↔ PC)</h2>
           <button class="link-btn" id="pushNotesBtn" type="button">Envoyer vers PC</button>
         </div>
-        <p class="hint">Saisie rapide synchronisée avec ton poste au travail (le journal reste séparé et local).</p>
+        <p class="hint">Saisie rapide synchronisée avec ton poste au travail (le journal, la lecture et l'objectif restent locaux).</p>
         <div style="margin-top:10px;">
           <textarea id="sharedNotesArea" class="shared-notes-area" placeholder="Écris tes notes rapides partagées ici..."></textarea>
         </div>
         <div class="status-msg" id="notesSyncStatus"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET OBJECTIF (COMPTEUR +1/-1 VERS 20 + MOTIVATION + DÉCOMPTE 1ER FÉVRIER) -->
+    <section id="view-goal" class="view">
+      <div class="card">
+        <div class="section-head">
+          <h2>Cap des 20</h2>
+          <span class="badge" id="goalStatusBadge">Objectif : 20</span>
+        </div>
+
+        <div class="goal-split">
+          <div class="goal-counter-col">
+            <div class="goal-number" id="goalCounterValue">0</div>
+            <div class="goal-target-sub" id="goalTargetSub">Cap : 20</div>
+            <div class="goal-stepper">
+              <button class="step-btn" id="goalMinusBtn" type="button" aria-label="Retirer 1">−</button>
+              <button class="step-btn plus" id="goalPlusBtn" type="button" aria-label="Ajouter 1">+</button>
+            </div>
+          </div>
+
+          <div class="goal-motive-col">
+            <div class="goal-motive-title" id="goalMotiveTitle">Motivation</div>
+            <p class="goal-motive-text" id="goalMotiveText"></p>
+            <button class="link-btn" id="goalNextMotiveBtn" type="button" style="margin-top:8px;">Autre encouragement</button>
+          </div>
+        </div>
+
+        <div class="countdown-banner">
+          <div>
+            <div style="font-size:14px; font-weight:600; color:var(--text);">Avant le 1er février</div>
+            <div class="hint" id="goalDeadlineDateLabel" style="margin-top:2px;">Échéance : 1er février</div>
+          </div>
+          <div class="countdown-days" id="goalDaysRemaining">-- j</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+          <span class="status-msg" id="goalSaveMsg" style="margin-top:0;"></span>
+          <button class="link-btn" id="goalResetBtn" type="button">Remettre à 0</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET LECTURE -->
+    <section id="view-reading" class="view">
+      <div class="card">
+        <div class="section-head">
+          <h2>Compteur de lecture</h2>
+          <span class="badge badge-warn" id="readingPaceBadge">Rythme : --</span>
+        </div>
+
+        <label class="field-label" for="currentBookInput">Titre du livre en cours</label>
+        <div class="row">
+          <input type="text" id="currentBookInput" placeholder="Ex : Le Seigneur des Anneaux..." />
+          <button class="btn-secondary" id="saveBookTitleBtn" type="button">Nommer</button>
+        </div>
+
+        <div class="timer-box">
+          <div class="timer-book-label">Livre actuel</div>
+          <div class="timer-book-title" id="currentBookDisplay">Aucun livre nommé</div>
+          <div class="timer-display" id="bookTimerDisplay">00:00:00</div>
+          <div class="row" style="margin-top:12px;">
+            <button class="btn-success" id="toggleBookTimerBtn" type="button">Démarrer</button>
+            <button class="btn-secondary" id="resetBookTimerBtn" type="button">Réinitialiser livre</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="stat-label">Temps global de lecture</div>
+            <div class="stat-value" id="globalTimerDisplay">00:00:00</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Moyenne par session / repère</div>
+            <div class="stat-value" id="paceDetailDisplay">0 min</div>
+          </div>
+        </div>
+        <p class="hint" id="paceHintText">
+          Repère indicatif basé sur ton temps total et tes sessions : plus le temps cumulé et les sessions s'enchaînent régulièrement, plus ton rythme s'affine.
+        </p>
+
+        <div style="margin-top:12px;">
+          <label class="field-label" for="addMinutesInput">Ajouter des minutes manuellement (optionnel)</label>
+          <div class="row">
+            <input type="number" id="addMinutesInput" min="1" max="1440" placeholder="Minutes (ex : 25)" />
+            <button class="btn-warn" id="addMinutesBtn" type="button">+ Minutes</button>
+          </div>
+        </div>
+
+        <div class="status-msg" id="readingStatusMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Livres lus</h2>
+        <p class="hint">Note libre et modifiable pour inscrire les titres que tu as terminés.</p>
+        <div style="margin-top:10px;">
+          <textarea id="booksReadArea" class="reading-notes-area" placeholder="Ex :&#10;- Harry Potter à l'école des sorciers&#10;- ..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Livres à lire</h2>
+        <p class="hint">Note libre et modifiable pour garder ta liste de prochaines lectures.</p>
+        <div style="margin-top:10px;">
+          <textarea id="booksToReadArea" class="reading-notes-area" placeholder="Ex :&#10;- ..."></textarea>
+        </div>
       </div>
     </section>
 
@@ -509,9 +860,25 @@
     <!-- ONGLET RÉGLAGES -->
     <section id="view-settings" class="view">
       <div class="card">
+        <h2>Apparence (Clair / Sombre OLED)</h2>
+        <p class="hint">
+          En mode <strong>Auto</strong>, l'application suit automatiquement le thème clair ou sombre de ton iPhone (ou de ton ordinateur).
+        </p>
+        <div style="margin-top:10px;">
+          <label class="field-label" for="themeModeSelect">Mode d'affichage</label>
+          <select id="themeModeSelect">
+            <option value="auto">Auto (selon l'appareil)</option>
+            <option value="dark">Sombre OLED (fond noir)</option>
+            <option value="light">Clair (fond lumineux)</option>
+          </select>
+        </div>
+        <div class="status-msg" id="themeStatus"></div>
+      </div>
+
+      <div class="card">
         <h2>Synchro partagée To-Do &amp; Notes (iPhone ↔ PC)</h2>
         <p class="hint">
-          Utilise un espace JSON en ligne (ex. JSONBin.io avec le corps <code>{"todos":[],"notes":""}</code>). Le journal n'est pas inclus.
+          Utilise un espace JSON en ligne (ex. JSONBin.io avec le corps <code>{"todos":[],"notes":""}</code>). Le journal, la lecture et l'objectif restent locaux.
         </p>
         <div class="stack" style="margin-top:10px;">
           <div>
@@ -532,7 +899,7 @@
 
       <div class="card">
         <h2>Sauvegarde locale (JSON)</h2>
-        <p class="hint">Exporte ou importe la To-Do list, les notes et le journal local en fichier JSON.</p>
+        <p class="hint">Exporte ou importe la To-Do list, les notes, la lecture, l'objectif et le journal local en fichier JSON.</p>
         <div class="row" style="margin-top:10px;">
           <button class="btn-secondary" id="exportDataBtn" type="button">Exporter JSON</button>
           <label class="btn-secondary" style="cursor:pointer; text-align:center;">
@@ -558,6 +925,14 @@
       <span class="icon">📝</span>
       <span>Notes</span>
     </button>
+    <button class="tab-btn" data-tab="goal" type="button">
+      <span class="icon">🎯</span>
+      <span>Cap 20</span>
+    </button>
+    <button class="tab-btn" data-tab="reading" type="button">
+      <span class="icon">📚</span>
+      <span>Lecture</span>
+    </button>
     <button class="tab-btn" data-tab="journal" type="button">
       <span class="icon">📓</span>
       <span>Journal</span>
@@ -574,8 +949,47 @@
       sharedNotes: 'oled_shared_notes_v1',
       journal: 'oled_journal_local_v1',
       syncBinUrl: 'oled_sync_bin_url_v1',
-      syncApiKey: 'oled_sync_api_key_v1'
+      syncApiKey: 'oled_sync_api_key_v1',
+      reading: 'oled_reading_v1',
+      themeMode: 'oled_theme_mode_v1',
+      goal: 'oled_goal_cap20_v1'
     };
+
+    const GOAL_TARGET = 20;
+
+    const GOAL_MOTIVES_PROGRESS = [
+      'Un pas après l’autre, chaque +1 rapproche du cap des 20.',
+      'Pas besoin d’aller vite : la régularité fait toute la différence.',
+      'Chaque unité ajoutée compte, garde le rythme tranquillement.'
+    ];
+
+    const GOAL_MOTIVES_NEAR = [
+      'Tu approches tout près des 20, la ligne d’arrivée est en vue !',
+      'Encore un petit effort, tu tiens le bon bout avant le 1er février.'
+    ];
+
+    const GOAL_MOTIVES_REACHED = [
+      'Cap des 20 atteint ! Continuer au-delà, c’est du bonus positif.',
+      'Super avancée : tu as franchi le cap des 20, chaque point en plus est une victoire.'
+    ];
+
+    /* --- GESTION DU THÈME AUTO / CLAIR / SOMBRE OLED --- */
+    const systemLightQuery = window.matchMedia('(prefers-color-scheme: light)');
+
+    function applyTheme(mode) {
+      const resolved = mode === 'auto'
+        ? (systemLightQuery.matches ? 'light' : 'dark')
+        : mode;
+
+      document.documentElement.setAttribute('data-theme', resolved);
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', resolved === 'light' ? '#F5F5F7' : '#000000');
+      }
+    }
+
+    const initialThemeMode = localStorage.getItem(STORAGE_KEYS.themeMode) || 'auto';
+    applyTheme(initialThemeMode);
 
     const FEEDS = [
       { id: 'franceinfo', name: 'Franceinfo', url: 'https://www.francetvinfo.fr/titres.rss' },
@@ -676,16 +1090,86 @@
       { text: 'Regarder le chemin avec calme transforme déjà l’effort.', author: 'Sagesse de la montagne' }
     ];
 
+    const DEFAULT_READING = {
+      currentBookTitle: '',
+      bookSeconds: 0,
+      globalSeconds: 0,
+      sessionsCount: 0,
+      isRunning: false,
+      lastTickMs: null,
+      booksRead: '',
+      booksToRead: ''
+    };
+
+    function loadReadingState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.reading) || '{}');
+        const merged = { ...DEFAULT_READING, ...parsed };
+        if (merged.isRunning && typeof merged.lastTickMs === 'number') {
+          const elapsedSec = Math.max(0, Math.floor((Date.now() - merged.lastTickMs) / 1000));
+          merged.bookSeconds += elapsedSec;
+          merged.globalSeconds += elapsedSec;
+          merged.lastTickMs = Date.now();
+        } else {
+          merged.isRunning = false;
+          merged.lastTickMs = null;
+        }
+        return merged;
+      } catch {
+        return { ...DEFAULT_READING };
+      }
+    }
+
+    function loadGoalState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.goal) || '{}');
+        const count = typeof parsed.count === 'number' && !Number.isNaN(parsed.count)
+          ? Math.floor(parsed.count)
+          : 0;
+        const motiveIndex = typeof parsed.motiveIndex === 'number' && !Number.isNaN(parsed.motiveIndex)
+          ? Math.floor(parsed.motiveIndex)
+          : 0;
+        return { count, motiveIndex };
+      } catch {
+        return { count: 0, motiveIndex: 0 };
+      }
+    }
+
     let state = {
       todos: JSON.parse(localStorage.getItem(STORAGE_KEYS.todos) || '[]'),
       sharedNotes: localStorage.getItem(STORAGE_KEYS.sharedNotes) || '',
       journal: JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '{}'),
       syncBinUrl: localStorage.getItem(STORAGE_KEYS.syncBinUrl) || '',
       syncApiKey: localStorage.getItem(STORAGE_KEYS.syncApiKey) || '',
+      themeMode: initialThemeMode,
+      reading: loadReadingState(),
+      goal: loadGoalState(),
       news: [],
       newsFilter: 'all',
       quoteOffset: 0
     };
+
+    const themeModeSelect = document.getElementById('themeModeSelect');
+    const themeStatus = document.getElementById('themeStatus');
+    themeModeSelect.value = state.themeMode;
+
+    themeModeSelect.addEventListener('change', () => {
+      state.themeMode = themeModeSelect.value;
+      saveLocalState();
+      applyTheme(state.themeMode);
+      const label = state.themeMode === 'auto'
+        ? 'Mode automatique activé (suit l’appareil).'
+        : state.themeMode === 'light'
+          ? 'Mode clair activé.'
+          : 'Mode sombre OLED activé.';
+      themeStatus.textContent = label;
+    });
+
+    systemLightQuery.addEventListener('change', () => {
+      if (state.themeMode === 'auto') {
+        applyTheme('auto');
+      }
+    });
 
     function todayISO() {
       const now = new Date();
@@ -708,6 +1192,9 @@
       localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(state.journal));
       localStorage.setItem(STORAGE_KEYS.syncBinUrl, state.syncBinUrl);
       localStorage.setItem(STORAGE_KEYS.syncApiKey, state.syncApiKey);
+      localStorage.setItem(STORAGE_KEYS.reading, JSON.stringify(state.reading));
+      localStorage.setItem(STORAGE_KEYS.themeMode, state.themeMode);
+      localStorage.setItem(STORAGE_KEYS.goal, JSON.stringify(state.goal));
     }
 
     function initHeaderAndInfos() {
@@ -755,6 +1242,258 @@
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
+
+    /* --- ONGLET CAP 20 (COMPTEUR +1/-1 + MOTIVATION + DÉCOMPTE 1ER FÉVRIER) --- */
+    const goalCounterValue = document.getElementById('goalCounterValue');
+    const goalTargetSub = document.getElementById('goalTargetSub');
+    const goalPlusBtn = document.getElementById('goalPlusBtn');
+    const goalMinusBtn = document.getElementById('goalMinusBtn');
+    const goalStatusBadge = document.getElementById('goalStatusBadge');
+    const goalMotiveTitle = document.getElementById('goalMotiveTitle');
+    const goalMotiveText = document.getElementById('goalMotiveText');
+    const goalDaysRemaining = document.getElementById('goalDaysRemaining');
+    const goalDeadlineDateLabel = document.getElementById('goalDeadlineDateLabel');
+    const goalSaveMsg = document.getElementById('goalSaveMsg');
+
+    function getNextFebFirstInfo() {
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      // Mois 1 en JS = février (0 = janvier, 1 = février)
+      let targetYear = now.getFullYear();
+      let targetDate = new Date(targetYear, 1, 1);
+
+      if (startOfToday > targetDate) {
+        targetYear += 1;
+        targetDate = new Date(targetYear, 1, 1);
+      }
+
+      const diffMs = targetDate.getTime() - startOfToday.getTime();
+      const days = Math.max(0, Math.round(diffMs / 86400000));
+      const formattedDate = targetDate.toLocaleDateString('fr-FR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      return { days, formattedDate };
+    }
+
+    function renderGoalUI() {
+      const count = state.goal.count;
+      const reached = count >= GOAL_TARGET;
+      const extra = count - GOAL_TARGET;
+
+      goalCounterValue.textContent = String(count);
+      goalCounterValue.classList.toggle('reached', reached);
+      goalPlusBtn.classList.toggle('reached', reached);
+      goalMotiveTitle.classList.toggle('reached', reached);
+
+      if (!reached) {
+        const remaining = GOAL_TARGET - count;
+        goalTargetSub.textContent = `Reste ${remaining} pour 20`;
+        goalStatusBadge.textContent = `${count} / ${GOAL_TARGET}`;
+        goalStatusBadge.className = 'badge';
+        goalMotiveTitle.textContent = remaining <= 4 ? 'Presque au bout' : 'Motivation';
+
+        const pool = remaining <= 4 ? GOAL_MOTIVES_NEAR : GOAL_MOTIVES_PROGRESS;
+        goalMotiveText.textContent = pool[state.goal.motiveIndex % pool.length];
+      } else {
+        goalTargetSub.textContent = extra === 0 ? 'Cap 20 atteint !' : `+${extra} au-dessus de 20`;
+        goalStatusBadge.textContent = extra === 0 ? '20 / 20 ✓' : `${count} (+${extra} ✓)`;
+        goalStatusBadge.className = 'badge badge-success';
+        goalMotiveTitle.textContent = 'Cap franchi';
+        goalMotiveText.textContent = GOAL_MOTIVES_REACHED[state.goal.motiveIndex % GOAL_MOTIVES_REACHED.length];
+      }
+
+      const deadline = getNextFebFirstInfo();
+      goalDeadlineDateLabel.textContent = `Échéance : ${deadline.formattedDate}`;
+      goalDaysRemaining.textContent = deadline.days === 0
+        ? 'Aujourd’hui !'
+        : `${deadline.days} ${deadline.days > 1 ? 'jours' : 'jour'}`;
+    }
+
+    goalPlusBtn.addEventListener('click', () => {
+      state.goal.count += 1;
+      saveLocalState();
+      renderGoalUI();
+      goalSaveMsg.textContent = '+1 enregistré';
+    });
+
+    goalMinusBtn.addEventListener('click', () => {
+      state.goal.count -= 1;
+      saveLocalState();
+      renderGoalUI();
+      goalSaveMsg.textContent = '−1 enregistré';
+    });
+
+    document.getElementById('goalNextMotiveBtn').addEventListener('click', () => {
+      state.goal.motiveIndex += 1;
+      saveLocalState();
+      renderGoalUI();
+    });
+
+    document.getElementById('goalResetBtn').addEventListener('click', () => {
+      state.goal.count = 0;
+      saveLocalState();
+      renderGoalUI();
+      goalSaveMsg.textContent = 'Compteur remis à 0';
+    });
+
+    /* --- ONGLET LECTURE : COMPTEUR LIVRE + GLOBAL + NOTES LUS / À LIRE --- */
+    const currentBookInput = document.getElementById('currentBookInput');
+    const currentBookDisplay = document.getElementById('currentBookDisplay');
+    const bookTimerDisplay = document.getElementById('bookTimerDisplay');
+    const globalTimerDisplay = document.getElementById('globalTimerDisplay');
+    const paceDetailDisplay = document.getElementById('paceDetailDisplay');
+    const readingPaceBadge = document.getElementById('readingPaceBadge');
+    const toggleBookTimerBtn = document.getElementById('toggleBookTimerBtn');
+    const booksReadArea = document.getElementById('booksReadArea');
+    const booksToReadArea = document.getElementById('booksToReadArea');
+    const readingStatusMsg = document.getElementById('readingStatusMsg');
+
+    function formatHMS(totalSec) {
+      const safe = Math.max(0, Math.floor(totalSec));
+      const h = String(Math.floor(safe / 3600)).padStart(2, '0');
+      const m = String(Math.floor((safe % 3600) / 60)).padStart(2, '0');
+      const s = String(safe % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function computePaceSummary() {
+      const totalMin = Math.floor(state.reading.globalSeconds / 60);
+      const sessions = Math.max(1, state.reading.sessionsCount || (totalMin > 0 ? 1 : 0));
+      const avgMin = totalMin > 0 ? Math.round(totalMin / sessions) : 0;
+
+      let label = 'Rythme : À découvrir';
+      if (totalMin >= 180 || avgMin >= 35) {
+        label = 'Rythme : Lecture soutenue';
+      } else if (totalMin >= 45 || avgMin >= 15) {
+        label = 'Rythme : Régulier';
+      } else if (totalMin > 0) {
+        label = 'Rythme : Doux / Posé';
+      }
+
+      return {
+        label,
+        detail: totalMin > 0 ? `~${avgMin} min / session` : '0 min'
+      };
+    }
+
+    function renderReadingUI() {
+      const title = (state.reading.currentBookTitle || '').trim();
+      currentBookDisplay.textContent = title || 'Aucun livre nommé';
+      bookTimerDisplay.textContent = formatHMS(state.reading.bookSeconds);
+      globalTimerDisplay.textContent = formatHMS(state.reading.globalSeconds);
+
+      const pace = computePaceSummary();
+      readingPaceBadge.textContent = pace.label;
+      paceDetailDisplay.textContent = pace.detail;
+
+      if (state.reading.isRunning) {
+        toggleBookTimerBtn.textContent = 'Pause';
+        toggleBookTimerBtn.className = 'btn-warn';
+      } else {
+        toggleBookTimerBtn.textContent = 'Démarrer';
+        toggleBookTimerBtn.className = 'btn-success';
+      }
+    }
+
+    function syncReadingInputsFromState() {
+      currentBookInput.value = state.reading.currentBookTitle || '';
+      booksReadArea.value = state.reading.booksRead || '';
+      booksToReadArea.value = state.reading.booksToRead || '';
+      renderReadingUI();
+    }
+
+    document.getElementById('saveBookTitleBtn').addEventListener('click', () => {
+      state.reading.currentBookTitle = currentBookInput.value.trim();
+      saveLocalState();
+      renderReadingUI();
+      readingStatusMsg.textContent = 'Titre du livre enregistré.';
+    });
+
+    currentBookInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        state.reading.currentBookTitle = currentBookInput.value.trim();
+        saveLocalState();
+        renderReadingUI();
+        readingStatusMsg.textContent = 'Titre du livre enregistré.';
+      }
+    });
+
+    toggleBookTimerBtn.addEventListener('click', () => {
+      if (!state.reading.currentBookTitle && currentBookInput.value.trim()) {
+        state.reading.currentBookTitle = currentBookInput.value.trim();
+      }
+
+      if (!state.reading.isRunning) {
+        state.reading.isRunning = true;
+        state.reading.lastTickMs = Date.now();
+        state.reading.sessionsCount = (state.reading.sessionsCount || 0) + 1;
+        readingStatusMsg.textContent = 'Compteur de lecture lancé.';
+      } else {
+        if (typeof state.reading.lastTickMs === 'number') {
+          const delta = Math.max(0, Math.floor((Date.now() - state.reading.lastTickMs) / 1000));
+          state.reading.bookSeconds += delta;
+          state.reading.globalSeconds += delta;
+        }
+        state.reading.isRunning = false;
+        state.reading.lastTickMs = null;
+        readingStatusMsg.textContent = 'Compteur mis en pause.';
+      }
+      saveLocalState();
+      renderReadingUI();
+    });
+
+    document.getElementById('resetBookTimerBtn').addEventListener('click', () => {
+      state.reading.bookSeconds = 0;
+      state.reading.isRunning = false;
+      state.reading.lastTickMs = null;
+      saveLocalState();
+      renderReadingUI();
+      readingStatusMsg.textContent = 'Compteur du livre actuel réinitialisé (le global reste conservé).';
+    });
+
+    document.getElementById('addMinutesBtn').addEventListener('click', () => {
+      const input = document.getElementById('addMinutesInput');
+      const mins = parseInt(input.value, 10);
+      if (!mins || mins <= 0) return;
+      const secs = mins * 60;
+      state.reading.bookSeconds += secs;
+      state.reading.globalSeconds += secs;
+      state.reading.sessionsCount = (state.reading.sessionsCount || 0) + 1;
+      if (state.reading.isRunning) {
+        state.reading.lastTickMs = Date.now();
+      }
+      input.value = '';
+      saveLocalState();
+      renderReadingUI();
+      readingStatusMsg.textContent = `+${mins} min ajoutées au livre actuel et au global.`;
+    });
+
+    booksReadArea.addEventListener('input', () => {
+      state.reading.booksRead = booksReadArea.value;
+      saveLocalState();
+    });
+
+    booksToReadArea.addEventListener('input', () => {
+      state.reading.booksToRead = booksToReadArea.value;
+      saveLocalState();
+    });
+
+    setInterval(() => {
+      if (!state.reading.isRunning) return;
+      const now = Date.now();
+      const prev = typeof state.reading.lastTickMs === 'number' ? state.reading.lastTickMs : now;
+      const delta = Math.max(0, Math.floor((now - prev) / 1000));
+      if (delta > 0) {
+        state.reading.bookSeconds += delta;
+        state.reading.globalSeconds += delta;
+        state.reading.lastTickMs = now;
+        saveLocalState();
+        renderReadingUI();
+      }
+    }, 1000);
 
     /* --- SYNCHRO PARTAGÉE (TO-DO + NOTES UNIQUEMENT) --- */
     function hasSyncConfig() {
@@ -1072,13 +1811,16 @@
         exportedAt: new Date().toISOString(),
         todos: state.todos,
         sharedNotes: state.sharedNotes,
-        journal: state.journal
+        journal: state.journal,
+        reading: state.reading,
+        goal: state.goal,
+        themeMode: state.themeMode
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `accueil-oled-${todayISO()}.json`;
+      a.download = `accueil-${todayISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       document.getElementById('backupStatus').textContent = 'Sauvegarde exportée.';
@@ -1099,6 +1841,22 @@
           if (data.journal && typeof data.journal === 'object') {
             state.journal = { ...state.journal, ...data.journal };
           }
+          if (data.reading && typeof data.reading === 'object') {
+            state.reading = { ...DEFAULT_READING, ...data.reading, isRunning: false, lastTickMs: null };
+            syncReadingInputsFromState();
+          }
+          if (data.goal && typeof data.goal === 'object') {
+            state.goal = {
+              count: typeof data.goal.count === 'number' ? Math.floor(data.goal.count) : state.goal.count,
+              motiveIndex: typeof data.goal.motiveIndex === 'number' ? Math.floor(data.goal.motiveIndex) : 0
+            };
+            renderGoalUI();
+          }
+          if (typeof data.themeMode === 'string') {
+            state.themeMode = data.themeMode;
+            themeModeSelect.value = state.themeMode;
+            applyTheme(state.themeMode);
+          }
           saveLocalState();
           renderTodos();
           loadJournalForDate(journalPicker.value);
@@ -1111,6 +1869,7 @@
     });
 
     document.getElementById('refreshAllBtn').addEventListener('click', async () => {
+      renderGoalUI();
       await Promise.allSettled([
         fetchAllNews(),
         pullSharedFromCloud()
@@ -1131,6 +1890,8 @@
 
     initHeaderAndInfos();
     renderTodos();
+    renderGoalUI();
+    syncReadingInputsFromState();
     fetchAllNews();
     pullSharedFromCloud().catch(() => {});
 
