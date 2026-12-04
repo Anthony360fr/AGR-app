@@ -6,47 +6,51 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Accueil" />
-  <meta name="theme-color" id="metaThemeColor" content="#000000" />
+  <meta name="theme-color" id="metaThemeColor" content="#061428" />
   <link rel="manifest" href="manifest.json" />
   <title>Accueil</title>
   <style>
     :root,
     html[data-theme="dark"] {
-      --bg: #000000;
-      --card: #121214;
-      --card-elevated: #1C1C1F;
-      --input-focus-bg: #141417;
-      --tabbar-bg: rgba(12, 12, 14, 0.94);
+      --bg: #051020;
+      --wallpaper-scrim: rgba(4, 12, 26, 0.56);
+      --card: rgba(13, 24, 42, 0.72);
+      --card-elevated: rgba(21, 37, 64, 0.78);
+      --input-focus-bg: rgba(15, 29, 52, 0.92);
+      --tabbar-bg: rgba(10, 20, 38, 0.68);
       --text: #FFFFFF;
-      --muted: #A1A1AA;
-      --border: #27272A;
-      --check-border: #52525B;
-      --accent: #0A84FF;
-      --accent-soft: rgba(10, 132, 255, 0.18);
-      --success: #30D158;
-      --success-soft: rgba(48, 209, 88, 0.16);
-      --warn: #FF9F0A;
-      --warn-soft: rgba(255, 159, 10, 0.18);
+      --muted: #B6C6DC;
+      --border: rgba(147, 197, 253, 0.18);
+      --check-border: rgba(147, 197, 253, 0.45);
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.2);
+      --success: #34D399;
+      --success-soft: rgba(52, 211, 153, 0.2);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.2);
+      --wallpaper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1800'%3E%3Cdefs%3E%3ClinearGradient id='bgDark' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23041024'/%3E%3Cstop offset='52%25' stop-color='%230a2954'/%3E%3Cstop offset='100%25' stop-color='%23061b3a'/%3E%3C/linearGradient%3E%3ClinearGradient id='wave1' x1='0%25' y1='0%25' x2='100%25' y2='80%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8' stop-opacity='0.78'/%3E%3Cstop offset='55%25' stop-color='%230284c7' stop-opacity='0.52'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8' stop-opacity='0.15'/%3E%3C/linearGradient%3E%3ClinearGradient id='wave2' x1='100%25' y1='20%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232dd4bf' stop-opacity='0.62'/%3E%3Cstop offset='60%25' stop-color='%230ea5e9' stop-opacity='0.38'/%3E%3Cstop offset='100%25' stop-color='%230f172a' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='1800' fill='url(%23bgDark)'/%3E%3Cpath d='M-120,420 C240,180 560,720 1320,380 L1320,960 C780,1260 340,740 -120,1080 Z' fill='url(%23wave1)'/%3E%3Cpath d='M-150,1140 C360,820 760,1480 1350,1040 L1350,1860 L-150,1860 Z' fill='url(%23wave2)'/%3E%3C/svg%3E");
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     html[data-theme="light"] {
-      --bg: #F5F5F7;
-      --card: #FFFFFF;
-      --card-elevated: #F2F2F7;
-      --input-focus-bg: #FFFFFF;
-      --tabbar-bg: rgba(255, 255, 255, 0.92);
-      --text: #1D1D1F;
-      --muted: #6E6E73;
-      --border: #E5E5EA;
-      --check-border: #C7C7CC;
-      --accent: #007AFF;
-      --accent-soft: rgba(0, 122, 255, 0.12);
-      --success: #248A3D;
-      --success-soft: rgba(52, 199, 89, 0.15);
-      --warn: #FF9500;
-      --warn-soft: rgba(255, 149, 0, 0.14);
+      --bg: #E6F2FF;
+      --wallpaper-scrim: rgba(238, 246, 255, 0.42);
+      --card: rgba(255, 255, 255, 0.74);
+      --card-elevated: rgba(244, 249, 255, 0.82);
+      --input-focus-bg: rgba(255, 255, 255, 0.96);
+      --tabbar-bg: rgba(242, 248, 255, 0.72);
+      --text: #0F172A;
+      --muted: #334155;
+      --border: rgba(15, 23, 42, 0.12);
+      --check-border: rgba(15, 23, 42, 0.28);
+      --accent: #0284C7;
+      --accent-soft: rgba(2, 132, 199, 0.15);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.16);
+      --warn: #D97706;
+      --warn-soft: rgba(217, 119, 6, 0.16);
+      --wallpaper-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1800'%3E%3Cdefs%3E%3ClinearGradient id='bgLight' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23dbeafe'/%3E%3Cstop offset='50%25' stop-color='%23e0f2fe'/%3E%3Cstop offset='100%25' stop-color='%23ccfbf1'/%3E%3C/linearGradient%3E%3ClinearGradient id='lWave1' x1='0%25' y1='0%25' x2='100%25' y2='90%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8' stop-opacity='0.68'/%3E%3Cstop offset='100%25' stop-color='%2360a5fa' stop-opacity='0.28'/%3E%3C/linearGradient%3E%3ClinearGradient id='lWave2' x1='100%25' y1='10%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232dd4bf' stop-opacity='0.52'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9' stop-opacity='0.18'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='1800' fill='url(%23bgLight)'/%3E%3Cpath d='M-120,380 C280,140 620,680 1320,340 L1320,940 C760,1220 340,700 -120,1040 Z' fill='url(%23lWave1)'/%3E%3Cpath d='M-150,1120 C360,800 760,1460 1350,1020 L1350,1860 L-150,1860 Z' fill='url(%23lWave2)'/%3E%3C/svg%3E");
     }
 
     * {
@@ -54,14 +58,38 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      min-height: 100%;
+    }
+
     body {
       margin: 0;
-      padding: calc(16px + var(--safe-top)) 16px calc(98px + var(--safe-bottom)) 16px;
+      padding: calc(16px + var(--safe-top)) 16px calc(108px + var(--safe-bottom)) 16px;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.45;
       transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .app-wallpaper {
+      position: fixed;
+      inset: 0;
+      background-image: var(--wallpaper-img);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .app-wallpaper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--wallpaper-scrim);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .container {
@@ -103,6 +131,8 @@
 
     .btn-icon {
       background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       color: var(--accent);
       border-radius: 999px;
@@ -114,10 +144,13 @@
 
     .card {
       background: var(--card);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
       transition: background-color 0.22s ease, border-color 0.22s ease;
     }
 
@@ -177,24 +210,6 @@
       margin: 4px 0;
     }
 
-    .list-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 15px;
-    }
-
-    .list-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .list-item:first-child {
-      padding-top: 0;
-    }
-
     .badge {
       font-size: 11px;
       font-weight: 600;
@@ -213,16 +228,6 @@
     .badge-success {
       background: var(--success-soft);
       color: var(--success);
-    }
-
-    .del-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 18px;
-      cursor: pointer;
-      padding: 4px;
-      line-height: 1;
     }
 
     .pills {
@@ -337,57 +342,6 @@
       min-height: 150px;
       resize: vertical;
       line-height: 1.55;
-    }
-
-    .dropzone {
-      border: 1.5px dashed var(--border);
-      background: var(--card-elevated);
-      border-radius: 14px;
-      padding: 18px 14px;
-      text-align: center;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .dropzone.dragover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .transfer-preview-img {
-      max-width: 100%;
-      max-height: 260px;
-      border-radius: 12px;
-      display: block;
-      margin: 10px auto 0 auto;
-      border: 1px solid var(--border);
-    }
-
-    .transfer-preview-frame {
-      width: 100%;
-      height: 280px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-top: 10px;
-      background: var(--card-elevated);
-    }
-
-    .file-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .file-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .file-sub {
-      font-size: 12px;
-      color: var(--muted);
     }
 
     .timer-box {
@@ -509,13 +463,13 @@
     .step-btn.plus {
       background: var(--accent);
       border-color: var(--accent);
-      color: #FFFFFF;
+      color: #041024;
     }
 
     .step-btn.plus.reached {
       background: var(--success);
       border-color: var(--success);
-      color: #FFFFFF;
+      color: #041024;
     }
 
     .goal-motive-col {
@@ -566,23 +520,19 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #FFFFFF;
+      color: #041024;
       border: none;
       border-radius: 12px;
       padding: 11px 16px;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .btn-success {
       background: var(--success);
-      color: #FFFFFF;
+      color: #041024;
       border: none;
       border-radius: 12px;
       padding: 11px 16px;
@@ -594,7 +544,7 @@
 
     .btn-warn {
       background: var(--warn);
-      color: #000000;
+      color: #041024;
       border: none;
       border-radius: 12px;
       padding: 11px 16px;
@@ -613,10 +563,6 @@
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .hint {
@@ -641,18 +587,23 @@
       margin-top: 8px;
     }
 
+    /* Barre de navigation style iOS avec flou d'arrière-plan */
     nav.tabbar {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + var(--safe-bottom));
+      max-width: 676px;
+      margin: 0 auto;
       background: var(--tabbar-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border);
-      padding: 6px 2px calc(6px + var(--safe-bottom)) 2px;
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 7px 6px;
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(6, 1fr);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
       z-index: 20;
     }
 
@@ -663,20 +614,24 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 3px;
-      padding: 4px 1px;
-      font-size: 9px;
+      padding: 5px 2px;
+      border-radius: 16px;
+      font-size: 10px;
       font-weight: 500;
       cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
     .tab-btn span.icon {
-      font-size: 16px;
+      font-size: 17px;
       line-height: 1;
     }
 
     .tab-btn.active {
       color: var(--accent);
+      background: var(--accent-soft);
       font-weight: 600;
     }
 
@@ -690,6 +645,8 @@
   </style>
 </head>
 <body>
+  <div class="app-wallpaper" aria-hidden="true"></div>
+
   <div class="container">
     <header>
       <div>
@@ -727,71 +684,13 @@
       </div>
     </section>
 
-    <section id="view-transfer" class="view">
-      <div class="card">
-        <div class="section-head">
-          <h2>Transfert photo &amp; PDF (gratuit)</h2>
-          <span class="badge badge-success">0 €</span>
-        </div>
-        <p class="hint">
-          Choisis une photo ou un PDF depuis ton PC ou ton iPhone pour l'afficher ou le télécharger immédiatement dans cet onglet.
-        </p>
-
-        <div class="dropzone" id="transferDropzone" style="margin-top:12px;">
-          <div style="font-size:15px; font-weight:600; color:var(--text);">Glisse une photo ou un PDF ici</div>
-          <div class="hint" style="margin-top:4px;">ou sélectionne un fichier depuis l'appareil</div>
-          <div style="margin-top:12px;">
-            <label class="btn-primary" style="cursor:pointer;">
-              Choisir un fichier
-              <input type="file" id="transferFileInput" accept="image/*,application/pdf" style="display:none;" />
-            </label>
-          </div>
-        </div>
-
-        <div id="transferActivePreview" style="display:none; margin-top:14px;">
-          <div class="section-head">
-            <div class="file-meta">
-              <div class="file-name" id="activeFileName"></div>
-              <div class="file-sub" id="activeFileMeta"></div>
-            </div>
-            <a class="btn-secondary" id="downloadActiveFileBtn" download>Télécharger</a>
-          </div>
-          <div id="activeFileVisual"></div>
-        </div>
-
-        <div class="status-msg" id="transferStatusMsg"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-head">
-          <h2>Fichiers chargés sur cet appareil</h2>
-          <button class="link-btn" id="clearTransferListBtn" type="button">Vider</button>
-        </div>
-        <p class="hint">Les fichiers restent dans la session en cours de cet appareil pour éviter de saturer la synchro cloud gratuite.</p>
-        <div id="transferHistoryList" style="margin-top:10px;">
-          <p class="empty-state">Aucun fichier chargé pour le moment.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Lien de partage gratuit rapide (PC ↔ iPhone)</h2>
-        <p class="hint">
-          Pour envoyer un fichier volumineux depuis le PC vers l'iPhone (ou inversement) sans limite de taille, dépose-le sur un service gratuit (ex. SwissTransfer ou Wormhole) puis colle le lien ici.
-        </p>
-        <div class="row" style="margin-top:10px;">
-          <input type="url" id="transferLinkInput" placeholder="https://..." />
-          <a class="btn-secondary" id="openTransferLinkBtn" href="#" target="_blank" rel="noopener noreferrer">Ouvrir</a>
-        </div>
-      </div>
-    </section>
-
     <section id="view-notes" class="view">
       <div class="card">
         <div class="section-head">
           <h2>Notes partagées (iPhone ↔ PC)</h2>
           <button class="link-btn" id="pushNotesBtn" type="button">Envoyer vers PC</button>
         </div>
-        <p class="hint">Saisie rapide synchronisée avec ton poste au travail (le transfert, le journal, la lecture et l'objectif restent locaux).</p>
+        <p class="hint">Saisie rapide synchronisée avec ton poste au travail (le journal, la lecture et l'objectif restent locaux).</p>
         <div style="margin-top:10px;">
           <textarea id="sharedNotesArea" class="shared-notes-area" placeholder="Écris tes notes rapides partagées ici..."></textarea>
         </div>
@@ -925,8 +824,8 @@
           <label class="field-label" for="themeModeSelect">Mode d'affichage</label>
           <select id="themeModeSelect">
             <option value="auto">Auto (selon l'appareil)</option>
-            <option value="dark">Sombre OLED (fond noir)</option>
-            <option value="light">Clair (fond lumineux)</option>
+            <option value="dark">Sombre (fond bleu nuit)</option>
+            <option value="light">Clair (fond bleu ciel)</option>
           </select>
         </div>
         <div class="status-msg" id="themeStatus"></div>
@@ -935,7 +834,7 @@
       <div class="card">
         <h2>Synchro partagée Notes (iPhone ↔ PC)</h2>
         <p class="hint">
-          Utilise un espace JSON en ligne (ex. JSONBin.io avec le corps <code>{"notes":""}</code>). Le transfert, le journal, la lecture et l'objectif restent locaux.
+          Utilise un espace JSON en ligne (ex. JSONBin.io avec le corps <code>{"notes":""}</code>). Le journal, la lecture et l'objectif restent locaux.
         </p>
         <div class="stack" style="margin-top:10px;">
           <div>
@@ -974,10 +873,6 @@
       <span class="icon">🏠</span>
       <span>Accueil</span>
     </button>
-    <button class="tab-btn" data-tab="transfer" type="button">
-      <span class="icon">📤</span>
-      <span>Transfert</span>
-    </button>
     <button class="tab-btn" data-tab="notes" type="button">
       <span class="icon">📝</span>
       <span>Notes</span>
@@ -1008,8 +903,7 @@
       syncApiKey: 'oled_sync_api_key_v1',
       reading: 'oled_reading_v1',
       themeMode: 'oled_theme_mode_v1',
-      goal: 'oled_goal_cap20_v1',
-      transferLink: 'oled_transfer_link_v1'
+      goal: 'oled_goal_cap20_v1'
     };
 
     const GOAL_TARGET = 20;
@@ -1040,7 +934,7 @@
       document.documentElement.setAttribute('data-theme', resolved);
       const metaTheme = document.getElementById('metaThemeColor');
       if (metaTheme) {
-        metaTheme.setAttribute('content', resolved === 'light' ? '#F5F5F7' : '#000000');
+        metaTheme.setAttribute('content', resolved === 'light' ? '#DCEEFF' : '#061428');
       }
     }
 
@@ -1196,7 +1090,6 @@
       journal: JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '{}'),
       syncBinUrl: localStorage.getItem(STORAGE_KEYS.syncBinUrl) || '',
       syncApiKey: localStorage.getItem(STORAGE_KEYS.syncApiKey) || '',
-      transferLink: localStorage.getItem(STORAGE_KEYS.transferLink) || '',
       themeMode: initialThemeMode,
       reading: loadReadingState(),
       goal: loadGoalState(),
@@ -1204,8 +1097,6 @@
       newsFilter: 'all',
       quoteOffset: 0
     };
-
-    const sessionFiles = [];
 
     const themeModeSelect = document.getElementById('themeModeSelect');
     const themeStatus = document.getElementById('themeStatus');
@@ -1219,7 +1110,7 @@
         ? 'Mode automatique activé (suit l’appareil).'
         : state.themeMode === 'light'
           ? 'Mode clair activé.'
-          : 'Mode sombre OLED activé.';
+          : 'Mode sombre bleu nuit activé.';
       themeStatus.textContent = label;
     });
 
@@ -1252,7 +1143,6 @@
       localStorage.setItem(STORAGE_KEYS.reading, JSON.stringify(state.reading));
       localStorage.setItem(STORAGE_KEYS.themeMode, state.themeMode);
       localStorage.setItem(STORAGE_KEYS.goal, JSON.stringify(state.goal));
-      localStorage.setItem(STORAGE_KEYS.transferLink, state.transferLink);
     }
 
     function initHeaderAndInfos() {
@@ -1301,182 +1191,6 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    /* --- ONGLET TRANSFERT (PHOTO & PDF + LIEN GRATUIT) --- */
-    const transferDropzone = document.getElementById('transferDropzone');
-    const transferFileInput = document.getElementById('transferFileInput');
-    const transferActivePreview = document.getElementById('transferActivePreview');
-    const activeFileName = document.getElementById('activeFileName');
-    const activeFileMeta = document.getElementById('activeFileMeta');
-    const activeFileVisual = document.getElementById('activeFileVisual');
-    const downloadActiveFileBtn = document.getElementById('downloadActiveFileBtn');
-    const transferStatusMsg = document.getElementById('transferStatusMsg');
-    const transferHistoryList = document.getElementById('transferHistoryList');
-    const transferLinkInput = document.getElementById('transferLinkInput');
-    const openTransferLinkBtn = document.getElementById('openTransferLinkBtn');
-
-    function formatBytes(bytes) {
-      if (!bytes || bytes <= 0) return '0 Ko';
-      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} Ko`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} Mo`;
-    }
-
-    function showTransferEntry(entry) {
-      if (!entry) {
-        transferActivePreview.style.display = 'none';
-        activeFileVisual.innerHTML = '';
-        return;
-      }
-
-      transferActivePreview.style.display = 'block';
-      activeFileName.textContent = entry.name;
-      activeFileMeta.textContent = `${entry.type || 'Fichier'} • ${formatBytes(entry.size)}`;
-      downloadActiveFileBtn.href = entry.url;
-      downloadActiveFileBtn.download = entry.name;
-
-      if (entry.type && entry.type.startsWith('image/')) {
-        activeFileVisual.innerHTML = `<img class="transfer-preview-img" src="${escapeAttr(entry.url)}" alt="${escapeAttr(entry.name)}" />`;
-      } else if (entry.type === 'application/pdf' || entry.name.toLowerCase().endsWith('.pdf')) {
-        activeFileVisual.innerHTML = `<iframe class="transfer-preview-frame" src="${escapeAttr(entry.url)}" title="${escapeAttr(entry.name)}"></iframe>`;
-      } else {
-        activeFileVisual.innerHTML = `<p class="hint">Aperçu non disponible pour ce format, utilise le bouton Télécharger.</p>`;
-      }
-    }
-
-    function renderTransferHistory() {
-      if (sessionFiles.length === 0) {
-        transferHistoryList.innerHTML = `<p class="empty-state">Aucun fichier chargé pour le moment.</p>`;
-        return;
-      }
-
-      transferHistoryList.innerHTML = sessionFiles
-        .map(
-          (item) => `
-          <div class="list-item">
-            <div class="file-meta">
-              <div class="file-name">${escapeHtml(item.name)}</div>
-              <div class="file-sub">${formatBytes(item.size)}</div>
-            </div>
-            <button class="link-btn" data-view-file="${item.id}" type="button">Voir</button>
-            <a class="link-btn" href="${escapeAttr(item.url)}" download="${escapeAttr(item.name)}">Télécharger</a>
-            <button class="del-btn" data-del-file="${item.id}" type="button" aria-label="Supprimer">×</button>
-          </div>`
-        )
-        .join('');
-
-      document.querySelectorAll('[data-view-file]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const found = sessionFiles.find((f) => f.id === btn.dataset.viewFile);
-          if (found) {
-            showTransferEntry(found);
-            transferStatusMsg.textContent = `Aperçu : ${found.name}`;
-          }
-        });
-      });
-
-      document.querySelectorAll('[data-del-file]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = sessionFiles.findIndex((f) => f.id === btn.dataset.delFile);
-          if (idx !== -1) {
-            const [removed] = sessionFiles.splice(idx, 1);
-            if (removed && removed.url) {
-              URL.revokeObjectURL(removed.url);
-            }
-            if (sessionFiles.length > 0) {
-              showTransferEntry(sessionFiles[0]);
-            } else {
-              showTransferEntry(null);
-            }
-            renderTransferHistory();
-            transferStatusMsg.textContent = 'Fichier retiré de la liste.';
-          }
-        });
-      });
-    }
-
-    function handleIncomingFiles(fileList) {
-      const files = Array.from(fileList || []);
-      if (files.length === 0) return;
-
-      files.forEach((file) => {
-        const objectUrl = URL.createObjectURL(file);
-        sessionFiles.unshift({
-          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-          name: file.name,
-          size: file.size,
-          type: file.type,
-          url: objectUrl
-        });
-      });
-
-      showTransferEntry(sessionFiles[0]);
-      renderTransferHistory();
-      transferStatusMsg.textContent = `${files.length === 1 ? 'Fichier prêt' : `${files.length} fichiers prêts`} : ${sessionFiles[0].name}`;
-    }
-
-    transferFileInput.addEventListener('change', (e) => {
-      handleIncomingFiles(e.target.files);
-      transferFileInput.value = '';
-    });
-
-    ['dragenter', 'dragover'].forEach((ev) => {
-      transferDropzone.addEventListener(ev, (e) => {
-        e.preventDefault();
-        transferDropzone.classList.add('dragover');
-      });
-    });
-
-    ['dragleave', 'drop'].forEach((ev) => {
-      transferDropzone.addEventListener(ev, (e) => {
-        e.preventDefault();
-        transferDropzone.classList.remove('dragover');
-      });
-    });
-
-    transferDropzone.addEventListener('drop', (e) => {
-      if (e.dataTransfer && e.dataTransfer.files) {
-        handleIncomingFiles(e.dataTransfer.files);
-      }
-    });
-
-    document.getElementById('clearTransferListBtn').addEventListener('click', () => {
-      while (sessionFiles.length > 0) {
-        const item = sessionFiles.pop();
-        if (item && item.url) URL.revokeObjectURL(item.url);
-      }
-      showTransferEntry(null);
-      renderTransferHistory();
-      transferStatusMsg.textContent = 'Liste des fichiers vidée.';
-    });
-
-    function syncTransferLinkUI() {
-      const val = (state.transferLink || '').trim();
-      transferLinkInput.value = val;
-      if (val && /^https?:\/\//i.test(val)) {
-        openTransferLinkBtn.href = val;
-        openTransferLinkBtn.style.opacity = '1';
-      } else {
-        openTransferLinkBtn.href = '#';
-        openTransferLinkBtn.style.opacity = '0.5';
-      }
-    }
-
-    transferLinkInput.addEventListener('input', () => {
-      state.transferLink = transferLinkInput.value.trim();
-      saveLocalState();
-      syncTransferLinkUI();
-    });
-
-    openTransferLinkBtn.addEventListener('click', (e) => {
-      const val = (state.transferLink || '').trim();
-      if (!val || !/^https?:\/\//i.test(val)) {
-        e.preventDefault();
-        transferStatusMsg.textContent = 'Colle d’abord un lien commençant par https://';
-      }
-    });
-
-    syncTransferLinkUI();
-
-    /* --- ONGLET CAP 20 --- */
     const goalCounterValue = document.getElementById('goalCounterValue');
     const goalTargetSub = document.getElementById('goalTargetSub');
     const goalPlusBtn = document.getElementById('goalPlusBtn');
@@ -1571,7 +1285,6 @@
       goalSaveMsg.textContent = 'Compteur remis à 0';
     });
 
-    /* --- ONGLET LECTURE --- */
     const currentBookInput = document.getElementById('currentBookInput');
     const currentBookDisplay = document.getElementById('currentBookDisplay');
     const bookTimerDisplay = document.getElementById('bookTimerDisplay');
@@ -1727,7 +1440,6 @@
       }
     }, 1000);
 
-    /* --- SYNCHRO PARTAGÉE NOTES --- */
     function hasSyncConfig() {
       return Boolean(state.syncBinUrl && state.syncApiKey);
     }
@@ -1809,7 +1521,6 @@
       }
     });
 
-    /* --- JOURNAL LOCAL --- */
     const journalPicker = document.getElementById('journalDatePicker');
     const journalTextarea = document.getElementById('journalTextarea');
     const journalStatus = document.getElementById('journalSaveStatus');
@@ -1839,7 +1550,6 @@
       }, 1800);
     });
 
-    /* --- ACCUEIL : ACTUALITÉS RSS --- */
     async function fetchAllNews() {
       const badge = document.getElementById('newsCountBadge');
       badge.textContent = 'Mise à jour...';
@@ -1911,7 +1621,6 @@
       });
     });
 
-    /* --- RÉGLAGES --- */
     const syncBinUrlInput = document.getElementById('syncBinUrlInput');
     const syncApiKeyInput = document.getElementById('syncApiKeyInput');
 
@@ -1944,7 +1653,6 @@
         journal: state.journal,
         reading: state.reading,
         goal: state.goal,
-        transferLink: state.transferLink,
         themeMode: state.themeMode
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1982,10 +1690,6 @@
             };
             renderGoalUI();
           }
-          if (typeof data.transferLink === 'string') {
-            state.transferLink = data.transferLink;
-            syncTransferLinkUI();
-          }
           if (typeof data.themeMode === 'string') {
             state.themeMode = data.themeMode;
             themeModeSelect.value = state.themeMode;
@@ -2022,7 +1726,6 @@
     }
 
     initHeaderAndInfos();
-    renderTransferHistory();
     renderGoalUI();
     syncReadingInputsFromState();
     fetchAllNews();
