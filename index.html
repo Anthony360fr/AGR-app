@@ -215,36 +215,6 @@
       color: var(--success);
     }
 
-    .todo-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      border: 2px solid var(--check-border);
-      background: transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      color: #FFFFFF;
-      font-size: 12px;
-    }
-
-    .todo-check.done {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .todo-text {
-      flex: 1;
-      word-break: break-word;
-    }
-
-    .todo-text.done {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
     .del-btn {
       background: none;
       border: none;
@@ -367,6 +337,57 @@
       min-height: 150px;
       resize: vertical;
       line-height: 1.55;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      background: var(--card-elevated);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .transfer-preview-img {
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 12px;
+      display: block;
+      margin: 10px auto 0 auto;
+      border: 1px solid var(--border);
+    }
+
+    .transfer-preview-frame {
+      width: 100%;
+      height: 280px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 10px;
+      background: var(--card-elevated);
+    }
+
+    .file-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .file-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-sub {
+      font-size: 12px;
+      color: var(--muted);
     }
 
     .timer-box {
@@ -553,6 +574,10 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-success {
@@ -588,6 +613,10 @@
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hint {
@@ -698,25 +727,61 @@
       </div>
     </section>
 
-    <section id="view-todo" class="view">
+    <section id="view-transfer" class="view">
       <div class="card">
         <div class="section-head">
-          <h2>Nouvelle tâche partagée</h2>
-          <button class="link-btn" id="syncNowTodoBtn" type="button">Synchroniser</button>
+          <h2>Transfert photo &amp; PDF (gratuit)</h2>
+          <span class="badge badge-success">0 €</span>
         </div>
-        <div class="row">
-          <input type="text" id="todoInput" placeholder="Ajouter une tâche (iPhone ↔ PC)..." />
-          <button class="btn-primary" id="addTodoBtn" type="button">Ajouter</button>
+        <p class="hint">
+          Choisis une photo ou un PDF depuis ton PC ou ton iPhone pour l'afficher ou le télécharger immédiatement dans cet onglet.
+        </p>
+
+        <div class="dropzone" id="transferDropzone" style="margin-top:12px;">
+          <div style="font-size:15px; font-weight:600; color:var(--text);">Glisse une photo ou un PDF ici</div>
+          <div class="hint" style="margin-top:4px;">ou sélectionne un fichier depuis l'appareil</div>
+          <div style="margin-top:12px;">
+            <label class="btn-primary" style="cursor:pointer;">
+              Choisir un fichier
+              <input type="file" id="transferFileInput" accept="image/*,application/pdf" style="display:none;" />
+            </label>
+          </div>
         </div>
-        <div class="status-msg" id="syncStatusTodo"></div>
+
+        <div id="transferActivePreview" style="display:none; margin-top:14px;">
+          <div class="section-head">
+            <div class="file-meta">
+              <div class="file-name" id="activeFileName"></div>
+              <div class="file-sub" id="activeFileMeta"></div>
+            </div>
+            <a class="btn-secondary" id="downloadActiveFileBtn" download>Télécharger</a>
+          </div>
+          <div id="activeFileVisual"></div>
+        </div>
+
+        <div class="status-msg" id="transferStatusMsg"></div>
       </div>
 
       <div class="card">
         <div class="section-head">
-          <h2>Liste partagée</h2>
-          <button class="link-btn" id="clearDoneBtn" type="button">Nettoyer cochées</button>
+          <h2>Fichiers chargés sur cet appareil</h2>
+          <button class="link-btn" id="clearTransferListBtn" type="button">Vider</button>
         </div>
-        <div id="fullTodoList"></div>
+        <p class="hint">Les fichiers restent dans la session en cours de cet appareil pour éviter de saturer la synchro cloud gratuite.</p>
+        <div id="transferHistoryList" style="margin-top:10px;">
+          <p class="empty-state">Aucun fichier chargé pour le moment.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Lien de partage gratuit rapide (PC ↔ iPhone)</h2>
+        <p class="hint">
+          Pour envoyer un fichier volumineux depuis le PC vers l'iPhone (ou inversement) sans limite de taille, dépose-le sur un service gratuit (ex. SwissTransfer ou Wormhole) puis colle le lien ici.
+        </p>
+        <div class="row" style="margin-top:10px;">
+          <input type="url" id="transferLinkInput" placeholder="https://..." />
+          <a class="btn-secondary" id="openTransferLinkBtn" href="#" target="_blank" rel="noopener noreferrer">Ouvrir</a>
+        </div>
       </div>
     </section>
 
@@ -726,7 +791,7 @@
           <h2>Notes partagées (iPhone ↔ PC)</h2>
           <button class="link-btn" id="pushNotesBtn" type="button">Envoyer vers PC</button>
         </div>
-        <p class="hint">Saisie rapide synchronisée avec ton poste au travail (le journal, la lecture et l'objectif restent locaux).</p>
+        <p class="hint">Saisie rapide synchronisée avec ton poste au travail (le transfert, le journal, la lecture et l'objectif restent locaux).</p>
         <div style="margin-top:10px;">
           <textarea id="sharedNotesArea" class="shared-notes-area" placeholder="Écris tes notes rapides partagées ici..."></textarea>
         </div>
@@ -868,9 +933,9 @@
       </div>
 
       <div class="card">
-        <h2>Synchro partagée To-Do &amp; Notes (iPhone ↔ PC)</h2>
+        <h2>Synchro partagée Notes (iPhone ↔ PC)</h2>
         <p class="hint">
-          Utilise un espace JSON en ligne (ex. JSONBin.io avec le corps <code>{"todos":[],"notes":""}</code>). Le journal, la lecture et l'objectif restent locaux.
+          Utilise un espace JSON en ligne (ex. JSONBin.io avec le corps <code>{"notes":""}</code>). Le transfert, le journal, la lecture et l'objectif restent locaux.
         </p>
         <div class="stack" style="margin-top:10px;">
           <div>
@@ -891,7 +956,7 @@
 
       <div class="card">
         <h2>Sauvegarde locale (JSON)</h2>
-        <p class="hint">Exporte ou importe la To-Do list, les notes, la lecture, l'objectif et le journal local en fichier JSON.</p>
+        <p class="hint">Exporte ou importe les notes, la lecture, l'objectif et le journal local en fichier JSON.</p>
         <div class="row" style="margin-top:10px;">
           <button class="btn-secondary" id="exportDataBtn" type="button">Exporter JSON</button>
           <label class="btn-secondary" style="cursor:pointer; text-align:center;">
@@ -909,9 +974,9 @@
       <span class="icon">🏠</span>
       <span>Accueil</span>
     </button>
-    <button class="tab-btn" data-tab="todo" type="button">
-      <span class="icon">✅</span>
-      <span>To-Do</span>
+    <button class="tab-btn" data-tab="transfer" type="button">
+      <span class="icon">📤</span>
+      <span>Transfert</span>
     </button>
     <button class="tab-btn" data-tab="notes" type="button">
       <span class="icon">📝</span>
@@ -937,14 +1002,14 @@
 
   <script>
     const STORAGE_KEYS = {
-      todos: 'oled_todos_v1',
       sharedNotes: 'oled_shared_notes_v1',
       journal: 'oled_journal_local_v1',
       syncBinUrl: 'oled_sync_bin_url_v1',
       syncApiKey: 'oled_sync_api_key_v1',
       reading: 'oled_reading_v1',
       themeMode: 'oled_theme_mode_v1',
-      goal: 'oled_goal_cap20_v1'
+      goal: 'oled_goal_cap20_v1',
+      transferLink: 'oled_transfer_link_v1'
     };
 
     const GOAL_TARGET = 20;
@@ -1127,11 +1192,11 @@
     }
 
     let state = {
-      todos: JSON.parse(localStorage.getItem(STORAGE_KEYS.todos) || '[]'),
       sharedNotes: localStorage.getItem(STORAGE_KEYS.sharedNotes) || '',
       journal: JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '{}'),
       syncBinUrl: localStorage.getItem(STORAGE_KEYS.syncBinUrl) || '',
       syncApiKey: localStorage.getItem(STORAGE_KEYS.syncApiKey) || '',
+      transferLink: localStorage.getItem(STORAGE_KEYS.transferLink) || '',
       themeMode: initialThemeMode,
       reading: loadReadingState(),
       goal: loadGoalState(),
@@ -1139,6 +1204,8 @@
       newsFilter: 'all',
       quoteOffset: 0
     };
+
+    const sessionFiles = [];
 
     const themeModeSelect = document.getElementById('themeModeSelect');
     const themeStatus = document.getElementById('themeStatus');
@@ -1178,7 +1245,6 @@
     }
 
     function saveLocalState() {
-      localStorage.setItem(STORAGE_KEYS.todos, JSON.stringify(state.todos));
       localStorage.setItem(STORAGE_KEYS.sharedNotes, state.sharedNotes);
       localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(state.journal));
       localStorage.setItem(STORAGE_KEYS.syncBinUrl, state.syncBinUrl);
@@ -1186,6 +1252,7 @@
       localStorage.setItem(STORAGE_KEYS.reading, JSON.stringify(state.reading));
       localStorage.setItem(STORAGE_KEYS.themeMode, state.themeMode);
       localStorage.setItem(STORAGE_KEYS.goal, JSON.stringify(state.goal));
+      localStorage.setItem(STORAGE_KEYS.transferLink, state.transferLink);
     }
 
     function initHeaderAndInfos() {
@@ -1234,6 +1301,182 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
+    /* --- ONGLET TRANSFERT (PHOTO & PDF + LIEN GRATUIT) --- */
+    const transferDropzone = document.getElementById('transferDropzone');
+    const transferFileInput = document.getElementById('transferFileInput');
+    const transferActivePreview = document.getElementById('transferActivePreview');
+    const activeFileName = document.getElementById('activeFileName');
+    const activeFileMeta = document.getElementById('activeFileMeta');
+    const activeFileVisual = document.getElementById('activeFileVisual');
+    const downloadActiveFileBtn = document.getElementById('downloadActiveFileBtn');
+    const transferStatusMsg = document.getElementById('transferStatusMsg');
+    const transferHistoryList = document.getElementById('transferHistoryList');
+    const transferLinkInput = document.getElementById('transferLinkInput');
+    const openTransferLinkBtn = document.getElementById('openTransferLinkBtn');
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '0 Ko';
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} Ko`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} Mo`;
+    }
+
+    function showTransferEntry(entry) {
+      if (!entry) {
+        transferActivePreview.style.display = 'none';
+        activeFileVisual.innerHTML = '';
+        return;
+      }
+
+      transferActivePreview.style.display = 'block';
+      activeFileName.textContent = entry.name;
+      activeFileMeta.textContent = `${entry.type || 'Fichier'} • ${formatBytes(entry.size)}`;
+      downloadActiveFileBtn.href = entry.url;
+      downloadActiveFileBtn.download = entry.name;
+
+      if (entry.type && entry.type.startsWith('image/')) {
+        activeFileVisual.innerHTML = `<img class="transfer-preview-img" src="${escapeAttr(entry.url)}" alt="${escapeAttr(entry.name)}" />`;
+      } else if (entry.type === 'application/pdf' || entry.name.toLowerCase().endsWith('.pdf')) {
+        activeFileVisual.innerHTML = `<iframe class="transfer-preview-frame" src="${escapeAttr(entry.url)}" title="${escapeAttr(entry.name)}"></iframe>`;
+      } else {
+        activeFileVisual.innerHTML = `<p class="hint">Aperçu non disponible pour ce format, utilise le bouton Télécharger.</p>`;
+      }
+    }
+
+    function renderTransferHistory() {
+      if (sessionFiles.length === 0) {
+        transferHistoryList.innerHTML = `<p class="empty-state">Aucun fichier chargé pour le moment.</p>`;
+        return;
+      }
+
+      transferHistoryList.innerHTML = sessionFiles
+        .map(
+          (item) => `
+          <div class="list-item">
+            <div class="file-meta">
+              <div class="file-name">${escapeHtml(item.name)}</div>
+              <div class="file-sub">${formatBytes(item.size)}</div>
+            </div>
+            <button class="link-btn" data-view-file="${item.id}" type="button">Voir</button>
+            <a class="link-btn" href="${escapeAttr(item.url)}" download="${escapeAttr(item.name)}">Télécharger</a>
+            <button class="del-btn" data-del-file="${item.id}" type="button" aria-label="Supprimer">×</button>
+          </div>`
+        )
+        .join('');
+
+      document.querySelectorAll('[data-view-file]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = sessionFiles.find((f) => f.id === btn.dataset.viewFile);
+          if (found) {
+            showTransferEntry(found);
+            transferStatusMsg.textContent = `Aperçu : ${found.name}`;
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-del-file]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = sessionFiles.findIndex((f) => f.id === btn.dataset.delFile);
+          if (idx !== -1) {
+            const [removed] = sessionFiles.splice(idx, 1);
+            if (removed && removed.url) {
+              URL.revokeObjectURL(removed.url);
+            }
+            if (sessionFiles.length > 0) {
+              showTransferEntry(sessionFiles[0]);
+            } else {
+              showTransferEntry(null);
+            }
+            renderTransferHistory();
+            transferStatusMsg.textContent = 'Fichier retiré de la liste.';
+          }
+        });
+      });
+    }
+
+    function handleIncomingFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+
+      files.forEach((file) => {
+        const objectUrl = URL.createObjectURL(file);
+        sessionFiles.unshift({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          name: file.name,
+          size: file.size,
+          type: file.type,
+          url: objectUrl
+        });
+      });
+
+      showTransferEntry(sessionFiles[0]);
+      renderTransferHistory();
+      transferStatusMsg.textContent = `${files.length === 1 ? 'Fichier prêt' : `${files.length} fichiers prêts`} : ${sessionFiles[0].name}`;
+    }
+
+    transferFileInput.addEventListener('change', (e) => {
+      handleIncomingFiles(e.target.files);
+      transferFileInput.value = '';
+    });
+
+    ['dragenter', 'dragover'].forEach((ev) => {
+      transferDropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        transferDropzone.classList.add('dragover');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach((ev) => {
+      transferDropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        transferDropzone.classList.remove('dragover');
+      });
+    });
+
+    transferDropzone.addEventListener('drop', (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        handleIncomingFiles(e.dataTransfer.files);
+      }
+    });
+
+    document.getElementById('clearTransferListBtn').addEventListener('click', () => {
+      while (sessionFiles.length > 0) {
+        const item = sessionFiles.pop();
+        if (item && item.url) URL.revokeObjectURL(item.url);
+      }
+      showTransferEntry(null);
+      renderTransferHistory();
+      transferStatusMsg.textContent = 'Liste des fichiers vidée.';
+    });
+
+    function syncTransferLinkUI() {
+      const val = (state.transferLink || '').trim();
+      transferLinkInput.value = val;
+      if (val && /^https?:\/\//i.test(val)) {
+        openTransferLinkBtn.href = val;
+        openTransferLinkBtn.style.opacity = '1';
+      } else {
+        openTransferLinkBtn.href = '#';
+        openTransferLinkBtn.style.opacity = '0.5';
+      }
+    }
+
+    transferLinkInput.addEventListener('input', () => {
+      state.transferLink = transferLinkInput.value.trim();
+      saveLocalState();
+      syncTransferLinkUI();
+    });
+
+    openTransferLinkBtn.addEventListener('click', (e) => {
+      const val = (state.transferLink || '').trim();
+      if (!val || !/^https?:\/\//i.test(val)) {
+        e.preventDefault();
+        transferStatusMsg.textContent = 'Colle d’abord un lien commençant par https://';
+      }
+    });
+
+    syncTransferLinkUI();
+
+    /* --- ONGLET CAP 20 --- */
     const goalCounterValue = document.getElementById('goalCounterValue');
     const goalTargetSub = document.getElementById('goalTargetSub');
     const goalPlusBtn = document.getElementById('goalPlusBtn');
@@ -1328,6 +1571,7 @@
       goalSaveMsg.textContent = 'Compteur remis à 0';
     });
 
+    /* --- ONGLET LECTURE --- */
     const currentBookInput = document.getElementById('currentBookInput');
     const currentBookDisplay = document.getElementById('currentBookDisplay');
     const bookTimerDisplay = document.getElementById('bookTimerDisplay');
@@ -1483,12 +1727,12 @@
       }
     }, 1000);
 
+    /* --- SYNCHRO PARTAGÉE NOTES --- */
     function hasSyncConfig() {
       return Boolean(state.syncBinUrl && state.syncApiKey);
     }
 
     function setAllSyncStatuses(msg) {
-      document.getElementById('syncStatusTodo').textContent = msg;
       document.getElementById('notesSyncStatus').textContent = msg;
       document.getElementById('settingsSyncStatus').textContent = msg;
     }
@@ -1505,15 +1749,11 @@
       const data = await res.json();
       const record = data.record || data;
 
-      if (Array.isArray(record.todos)) {
-        state.todos = record.todos;
-      }
       if (typeof record.notes === 'string') {
         state.sharedNotes = record.notes;
         document.getElementById('sharedNotesArea').value = state.sharedNotes;
       }
       saveLocalState();
-      renderTodos();
       return true;
     }
 
@@ -1525,7 +1765,6 @@
       }
 
       const body = JSON.stringify({
-        todos: state.todos,
         notes: state.sharedNotes,
         updatedAt: new Date().toISOString()
       });
@@ -1543,99 +1782,6 @@
       setAllSyncStatuses('Synchronisé avec le cloud.');
       return true;
     }
-
-    function renderTodos() {
-      const fullList = document.getElementById('fullTodoList');
-
-      if (state.todos.length === 0) {
-        fullList.innerHTML = `<p class="empty-state">Aucune tâche pour le moment.</p>`;
-        return;
-      }
-
-      fullList.innerHTML = state.todos
-        .map(
-          (todo) => `
-          <div class="list-item">
-            <button class="todo-check ${todo.done ? 'done' : ''}" data-toggle-todo="${todo.id}" type="button" aria-label="Cocher">
-              ${todo.done ? '✓' : ''}
-            </button>
-            <span class="todo-text ${todo.done ? 'done' : ''}">${escapeHtml(todo.text)}</span>
-            <button class="del-btn" data-del-todo="${todo.id}" type="button" aria-label="Supprimer">×</button>
-          </div>`
-        )
-        .join('');
-
-      document.querySelectorAll('[data-toggle-todo]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const id = Number(btn.dataset.toggleTodo);
-          const item = state.todos.find((t) => t.id === id);
-          if (item) {
-            item.done = !item.done;
-            renderTodos();
-            try {
-              await pushSharedToCloud();
-            } catch {
-              setAllSyncStatuses('Enregistré en local (synchro à réessayer).');
-            }
-          }
-        });
-      });
-
-      document.querySelectorAll('[data-del-todo]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const id = Number(btn.dataset.delTodo);
-          state.todos = state.todos.filter((t) => t.id !== id);
-          renderTodos();
-          try {
-            await pushSharedToCloud();
-          } catch {
-            setAllSyncStatuses('Supprimé en local (synchro à réessayer).');
-          }
-        });
-      });
-    }
-
-    async function addTodo() {
-      const input = document.getElementById('todoInput');
-      const text = input.value.trim();
-      if (!text) return;
-      state.todos.unshift({
-        id: Date.now(),
-        text,
-        done: false
-      });
-      input.value = '';
-      renderTodos();
-      try {
-        await pushSharedToCloud();
-      } catch {
-        setAllSyncStatuses('Ajouté en local (synchro à réessayer).');
-      }
-    }
-
-    document.getElementById('addTodoBtn').addEventListener('click', addTodo);
-    document.getElementById('todoInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') addTodo();
-    });
-
-    document.getElementById('clearDoneBtn').addEventListener('click', async () => {
-      state.todos = state.todos.filter((t) => !t.done);
-      renderTodos();
-      try {
-        await pushSharedToCloud();
-      } catch {
-        setAllSyncStatuses('Nettoyé en local (synchro à réessayer).');
-      }
-    });
-
-    document.getElementById('syncNowTodoBtn').addEventListener('click', async () => {
-      try {
-        await pullSharedFromCloud();
-        setAllSyncStatuses('To-Do et Notes mises à jour depuis le cloud.');
-      } catch {
-        setAllSyncStatuses('Impossible de lire la synchro.');
-      }
-    });
 
     const sharedNotesArea = document.getElementById('sharedNotesArea');
     sharedNotesArea.value = state.sharedNotes;
@@ -1663,6 +1809,7 @@
       }
     });
 
+    /* --- JOURNAL LOCAL --- */
     const journalPicker = document.getElementById('journalDatePicker');
     const journalTextarea = document.getElementById('journalTextarea');
     const journalStatus = document.getElementById('journalSaveStatus');
@@ -1692,6 +1839,7 @@
       }, 1800);
     });
 
+    /* --- ACCUEIL : ACTUALITÉS RSS --- */
     async function fetchAllNews() {
       const badge = document.getElementById('newsCountBadge');
       badge.textContent = 'Mise à jour...';
@@ -1763,6 +1911,7 @@
       });
     });
 
+    /* --- RÉGLAGES --- */
     const syncBinUrlInput = document.getElementById('syncBinUrlInput');
     const syncApiKeyInput = document.getElementById('syncApiKeyInput');
 
@@ -1782,7 +1931,7 @@
       saveLocalState();
       try {
         await pullSharedFromCloud();
-        setAllSyncStatuses('Connexion OK : To-Do et Notes synchronisées.');
+        setAllSyncStatuses('Connexion OK : Notes synchronisées.');
       } catch {
         setAllSyncStatuses('Échec de synchro : vérifie l’URL, la clé ou le réseau.');
       }
@@ -1791,11 +1940,11 @@
     document.getElementById('exportDataBtn').addEventListener('click', () => {
       const payload = {
         exportedAt: new Date().toISOString(),
-        todos: state.todos,
         sharedNotes: state.sharedNotes,
         journal: state.journal,
         reading: state.reading,
         goal: state.goal,
+        transferLink: state.transferLink,
         themeMode: state.themeMode
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1815,7 +1964,6 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(String(reader.result));
-          if (Array.isArray(data.todos)) state.todos = data.todos;
           if (typeof data.sharedNotes === 'string') {
             state.sharedNotes = data.sharedNotes;
             sharedNotesArea.value = state.sharedNotes;
@@ -1834,13 +1982,16 @@
             };
             renderGoalUI();
           }
+          if (typeof data.transferLink === 'string') {
+            state.transferLink = data.transferLink;
+            syncTransferLinkUI();
+          }
           if (typeof data.themeMode === 'string') {
             state.themeMode = data.themeMode;
             themeModeSelect.value = state.themeMode;
             applyTheme(state.themeMode);
           }
           saveLocalState();
-          renderTodos();
           loadJournalForDate(journalPicker.value);
           document.getElementById('backupStatus').textContent = 'Données importées.';
         } catch {
@@ -1871,7 +2022,7 @@
     }
 
     initHeaderAndInfos();
-    renderTodos();
+    renderTransferHistory();
     renderGoalUI();
     syncReadingInputsFromState();
     fetchAllNews();
