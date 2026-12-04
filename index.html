@@ -14,10 +14,10 @@
     html[data-theme="dark"] {
       --bg: #051020;
       --wallpaper-scrim: rgba(4, 12, 26, 0.56);
-      --card: rgba(13, 24, 42, 0.72);
-      --card-elevated: rgba(21, 37, 64, 0.78);
+      --card: rgba(13, 24, 42, 0.74);
+      --card-elevated: rgba(21, 37, 64, 0.8);
       --input-focus-bg: rgba(15, 29, 52, 0.92);
-      --tabbar-bg: rgba(10, 20, 38, 0.68);
+      --tabbar-bg: rgba(10, 20, 38, 0.72);
       --text: #FFFFFF;
       --muted: #B6C6DC;
       --border: rgba(147, 197, 253, 0.18);
@@ -36,10 +36,10 @@
     html[data-theme="light"] {
       --bg: #E6F2FF;
       --wallpaper-scrim: rgba(238, 246, 255, 0.42);
-      --card: rgba(255, 255, 255, 0.74);
-      --card-elevated: rgba(244, 249, 255, 0.82);
+      --card: rgba(255, 255, 255, 0.76);
+      --card-elevated: rgba(244, 249, 255, 0.84);
       --input-focus-bg: rgba(255, 255, 255, 0.96);
-      --tabbar-bg: rgba(242, 248, 255, 0.72);
+      --tabbar-bg: rgba(242, 248, 255, 0.74);
       --text: #0F172A;
       --muted: #334155;
       --border: rgba(15, 23, 42, 0.12);
@@ -154,6 +154,51 @@
       transition: background-color 0.22s ease, border-color 0.22s ease;
     }
 
+    .home-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .home-kpi-box {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .home-kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .home-kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .home-kpi-value.reached {
+      color: var(--success);
+    }
+
+    .home-kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
     .saint-line {
       display: flex;
       align-items: center;
@@ -253,7 +298,8 @@
     .pill.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #FFFFFF;
+      color: #041024;
+      font-weight: 600;
     }
 
     .news-item {
@@ -658,6 +704,28 @@
 
     <section id="view-home" class="view active">
       <div class="card">
+        <div class="home-summary-grid">
+          <div class="home-kpi-box">
+            <div class="home-kpi-top">
+              <span>📚 Lecture du jour</span>
+              <button class="link-btn" id="homeGoReadingBtn" type="button">Ouvrir</button>
+            </div>
+            <div class="home-kpi-value" id="homeTodayReadingValue">00:00:00</div>
+            <div class="home-kpi-sub" id="homeTodayReadingSub">Total cumulé : 00:00:00</div>
+          </div>
+
+          <div class="home-kpi-box">
+            <div class="home-kpi-top">
+              <span>🎯 Cap 20</span>
+              <button class="link-btn" id="homeGoGoalBtn" type="button">Ouvrir</button>
+            </div>
+            <div class="home-kpi-value" id="homeGoalValue">0 / 20</div>
+            <div class="home-kpi-sub" id="homeGoalSub">-- j avant le 1er février</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="saint-line">
           <span>🕯️</span>
           <span>Saint du jour : <span class="saint-name" id="saintOfDayLabel"></span></span>
@@ -762,16 +830,27 @@
 
         <div class="stats-grid">
           <div class="stat-tile">
+            <div class="stat-label">Temps lu aujourd'hui</div>
+            <div class="stat-value" id="todayTimerDisplay">00:00:00</div>
+          </div>
+          <div class="stat-tile">
             <div class="stat-label">Temps global de lecture</div>
             <div class="stat-value" id="globalTimerDisplay">00:00:00</div>
           </div>
+        </div>
+
+        <div class="stats-grid">
           <div class="stat-tile">
             <div class="stat-label">Moyenne par session / repère</div>
             <div class="stat-value" id="paceDetailDisplay">0 min</div>
           </div>
+          <div class="stat-tile">
+            <div class="stat-label">Sessions enregistrées</div>
+            <div class="stat-value" id="sessionsCountDisplay">0</div>
+          </div>
         </div>
         <p class="hint" id="paceHintText">
-          Repère indicatif basé sur ton temps total et tes sessions : plus le temps cumulé et les sessions s'enchaînent régulièrement, plus ton rythme s'affine.
+          Repère indicatif basé sur ton temps total et tes sessions : le compteur du jour repart automatiquement à zéro à chaque nouvelle journée.
         </p>
 
         <div style="margin-top:12px;">
@@ -816,7 +895,7 @@
 
     <section id="view-settings" class="view">
       <div class="card">
-        <h2>Apparence (Clair / Sombre OLED)</h2>
+        <h2>Apparence (Clair / Sombre)</h2>
         <p class="hint">
           En mode <strong>Auto</strong>, l'application suit automatiquement le thème clair ou sombre de ton iPhone (ou de ton ordinateur).
         </p>
@@ -1040,9 +1119,19 @@
       { text: 'Regarder le chemin avec calme transforme déjà l’effort.', author: 'Sagesse de la montagne' }
     ];
 
+    function todayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     const DEFAULT_READING = {
       currentBookTitle: '',
       bookSeconds: 0,
+      todayDate: todayISO(),
+      todaySeconds: 0,
       globalSeconds: 0,
       sessionsCount: 0,
       isRunning: false,
@@ -1051,13 +1140,42 @@
       booksToRead: ''
     };
 
+    function addReadingSeconds(deltaSec) {
+      if (deltaSec <= 0) return;
+      const currentDay = todayISO();
+      if (state.reading.todayDate !== currentDay) {
+        state.reading.todayDate = currentDay;
+        state.reading.todaySeconds = 0;
+      }
+      state.reading.bookSeconds += deltaSec;
+      state.reading.todaySeconds += deltaSec;
+      state.reading.globalSeconds += deltaSec;
+    }
+
+    function ensureTodayDateFresh() {
+      const currentDay = todayISO();
+      if (state.reading.todayDate !== currentDay) {
+        state.reading.todayDate = currentDay;
+        state.reading.todaySeconds = 0;
+      }
+    }
+
     function loadReadingState() {
+      const currentDay = todayISO();
       try {
         const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.reading) || '{}');
         const merged = { ...DEFAULT_READING, ...parsed };
+        if (!merged.todayDate) {
+          merged.todayDate = currentDay;
+          merged.todaySeconds = 0;
+        } else if (merged.todayDate !== currentDay) {
+          merged.todayDate = currentDay;
+          merged.todaySeconds = 0;
+        }
         if (merged.isRunning && typeof merged.lastTickMs === 'number') {
           const elapsedSec = Math.max(0, Math.floor((Date.now() - merged.lastTickMs) / 1000));
           merged.bookSeconds += elapsedSec;
+          merged.todaySeconds += elapsedSec;
           merged.globalSeconds += elapsedSec;
           merged.lastTickMs = Date.now();
         } else {
@@ -1066,7 +1184,7 @@
         }
         return merged;
       } catch {
-        return { ...DEFAULT_READING };
+        return { ...DEFAULT_READING, todayDate: currentDay };
       }
     }
 
@@ -1119,14 +1237,6 @@
         applyTheme('auto');
       }
     });
-
-    function todayISO() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
 
     function dayOfYearIndex() {
       const now = new Date();
@@ -1185,11 +1295,43 @@
       document.querySelectorAll('.view').forEach((view) => {
         view.classList.toggle('active', view.id === `view-${tabName}`);
       });
+      if (tabName === 'home') {
+        renderHomeSummary();
+      }
     }
 
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
+
+    document.getElementById('homeGoReadingBtn').addEventListener('click', () => switchTab('reading'));
+    document.getElementById('homeGoGoalBtn').addEventListener('click', () => switchTab('goal'));
+
+    const homeTodayReadingValue = document.getElementById('homeTodayReadingValue');
+    const homeTodayReadingSub = document.getElementById('homeTodayReadingSub');
+    const homeGoalValue = document.getElementById('homeGoalValue');
+    const homeGoalSub = document.getElementById('homeGoalSub');
+
+    function renderHomeSummary() {
+      ensureTodayDateFresh();
+      homeTodayReadingValue.textContent = formatHMS(state.reading.todaySeconds);
+      homeTodayReadingSub.textContent = `Global : ${formatHMS(state.reading.globalSeconds)}`;
+
+      const count = state.goal.count;
+      const reached = count >= GOAL_TARGET;
+      const deadline = getNextFebFirstInfo();
+      const daysText = deadline.days === 0
+        ? '1er février aujourd’hui'
+        : `${deadline.days} ${deadline.days > 1 ? 'jours' : 'jour'} avant le 1er févr.`;
+
+      homeGoalValue.textContent = reached
+        ? (count === GOAL_TARGET ? '20 / 20 ✓' : `${count} (+${count - GOAL_TARGET} ✓)`)
+        : `${count} / ${GOAL_TARGET}`;
+      homeGoalValue.classList.toggle('reached', reached);
+      homeGoalSub.textContent = reached
+        ? `Cap atteint • ${daysText}`
+        : `Reste ${GOAL_TARGET - count} • ${daysText}`;
+    }
 
     const goalCounterValue = document.getElementById('goalCounterValue');
     const goalTargetSub = document.getElementById('goalTargetSub');
@@ -1256,6 +1398,8 @@
       goalDaysRemaining.textContent = deadline.days === 0
         ? 'Aujourd’hui !'
         : `${deadline.days} ${deadline.days > 1 ? 'jours' : 'jour'}`;
+
+      renderHomeSummary();
     }
 
     goalPlusBtn.addEventListener('click', () => {
@@ -1288,8 +1432,10 @@
     const currentBookInput = document.getElementById('currentBookInput');
     const currentBookDisplay = document.getElementById('currentBookDisplay');
     const bookTimerDisplay = document.getElementById('bookTimerDisplay');
+    const todayTimerDisplay = document.getElementById('todayTimerDisplay');
     const globalTimerDisplay = document.getElementById('globalTimerDisplay');
     const paceDetailDisplay = document.getElementById('paceDetailDisplay');
+    const sessionsCountDisplay = document.getElementById('sessionsCountDisplay');
     const readingPaceBadge = document.getElementById('readingPaceBadge');
     const toggleBookTimerBtn = document.getElementById('toggleBookTimerBtn');
     const booksReadArea = document.getElementById('booksReadArea');
@@ -1325,10 +1471,13 @@
     }
 
     function renderReadingUI() {
+      ensureTodayDateFresh();
       const title = (state.reading.currentBookTitle || '').trim();
       currentBookDisplay.textContent = title || 'Aucun livre nommé';
       bookTimerDisplay.textContent = formatHMS(state.reading.bookSeconds);
+      todayTimerDisplay.textContent = formatHMS(state.reading.todaySeconds);
       globalTimerDisplay.textContent = formatHMS(state.reading.globalSeconds);
+      sessionsCountDisplay.textContent = String(state.reading.sessionsCount || 0);
 
       const pace = computePaceSummary();
       readingPaceBadge.textContent = pace.label;
@@ -1341,6 +1490,8 @@
         toggleBookTimerBtn.textContent = 'Démarrer';
         toggleBookTimerBtn.className = 'btn-success';
       }
+
+      renderHomeSummary();
     }
 
     function syncReadingInputsFromState() {
@@ -1372,6 +1523,7 @@
       }
 
       if (!state.reading.isRunning) {
+        ensureTodayDateFresh();
         state.reading.isRunning = true;
         state.reading.lastTickMs = Date.now();
         state.reading.sessionsCount = (state.reading.sessionsCount || 0) + 1;
@@ -1379,8 +1531,7 @@
       } else {
         if (typeof state.reading.lastTickMs === 'number') {
           const delta = Math.max(0, Math.floor((Date.now() - state.reading.lastTickMs) / 1000));
-          state.reading.bookSeconds += delta;
-          state.reading.globalSeconds += delta;
+          addReadingSeconds(delta);
         }
         state.reading.isRunning = false;
         state.reading.lastTickMs = null;
@@ -1396,7 +1547,7 @@
       state.reading.lastTickMs = null;
       saveLocalState();
       renderReadingUI();
-      readingStatusMsg.textContent = 'Compteur du livre actuel réinitialisé (le global reste conservé).';
+      readingStatusMsg.textContent = 'Compteur du livre actuel réinitialisé (le jour et le global restent conservés).';
     });
 
     document.getElementById('addMinutesBtn').addEventListener('click', () => {
@@ -1404,8 +1555,7 @@
       const mins = parseInt(input.value, 10);
       if (!mins || mins <= 0) return;
       const secs = mins * 60;
-      state.reading.bookSeconds += secs;
-      state.reading.globalSeconds += secs;
+      addReadingSeconds(secs);
       state.reading.sessionsCount = (state.reading.sessionsCount || 0) + 1;
       if (state.reading.isRunning) {
         state.reading.lastTickMs = Date.now();
@@ -1413,7 +1563,7 @@
       input.value = '';
       saveLocalState();
       renderReadingUI();
-      readingStatusMsg.textContent = `+${mins} min ajoutées au livre actuel et au global.`;
+      readingStatusMsg.textContent = `+${mins} min ajoutées au livre actuel, au jour et au global.`;
     });
 
     booksReadArea.addEventListener('input', () => {
@@ -1427,13 +1577,16 @@
     });
 
     setInterval(() => {
-      if (!state.reading.isRunning) return;
+      if (!state.reading.isRunning) {
+        ensureTodayDateFresh();
+        renderHomeSummary();
+        return;
+      }
       const now = Date.now();
       const prev = typeof state.reading.lastTickMs === 'number' ? state.reading.lastTickMs : now;
       const delta = Math.max(0, Math.floor((now - prev) / 1000));
       if (delta > 0) {
-        state.reading.bookSeconds += delta;
-        state.reading.globalSeconds += delta;
+        addReadingSeconds(delta);
         state.reading.lastTickMs = now;
         saveLocalState();
         renderReadingUI();
@@ -1680,7 +1833,14 @@
             state.journal = { ...state.journal, ...data.journal };
           }
           if (data.reading && typeof data.reading === 'object') {
-            state.reading = { ...DEFAULT_READING, ...data.reading, isRunning: false, lastTickMs: null };
+            state.reading = {
+              ...DEFAULT_READING,
+              ...data.reading,
+              todayDate: data.reading.todayDate || todayISO(),
+              todaySeconds: typeof data.reading.todaySeconds === 'number' ? data.reading.todaySeconds : 0,
+              isRunning: false,
+              lastTickMs: null
+            };
             syncReadingInputsFromState();
           }
           if (data.goal && typeof data.goal === 'object') {
@@ -1697,6 +1857,7 @@
           }
           saveLocalState();
           loadJournalForDate(journalPicker.value);
+          renderHomeSummary();
           document.getElementById('backupStatus').textContent = 'Données importées.';
         } catch {
           document.getElementById('backupStatus').textContent = 'Fichier JSON invalide.';
@@ -1707,6 +1868,7 @@
 
     document.getElementById('refreshAllBtn').addEventListener('click', async () => {
       renderGoalUI();
+      renderReadingUI();
       await Promise.allSettled([
         fetchAllNews(),
         pullSharedFromCloud()
@@ -1728,6 +1890,7 @@
     initHeaderAndInfos();
     renderGoalUI();
     syncReadingInputsFromState();
+    renderHomeSummary();
     fetchAllNews();
     pullSharedFromCloud().catch(() => {});
 
